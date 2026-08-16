@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SQL">
+<ellipse cx="128" cy="56" rx="88" ry="34" fill="#4479A1"/>
+<path fill="#4479A1" d="M40 88v40c0 18.8 39.4 34 88 34s88-15.2 88-34V88c0 18.8-39.4 34-88 34S40 106.8 40 88z" opacity=".85"/>
+<path fill="#4479A1" d="M40 152v40c0 18.8 39.4 34 88 34s88-15.2 88-34v-40c0 18.8-39.4 34-88 34s-88-15.2-88-34z" opacity=".7"/>
+</svg>

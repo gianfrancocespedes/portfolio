@@ -1,79 +1,146 @@
 const navbar = document.querySelector(".navbar");
-const homebg = document.querySelector(".home__background");
-const menu = document.querySelector(".navbar__menu");
+const menuButton = document.querySelector(".navbar__menu");
 const links = document.querySelector(".navbar__links");
-const sections = document.querySelectorAll("section");
-const config = {
-  rootMargin: "0px",
-  threshold: [0.6, 0.9],
-};
+const sections = document.querySelectorAll("main section");
 
-function handleLlinks() {
-  if (window.innerWidth <= 991) {
-    links.classList.toggle("visible");
-  }
+const MOBILE_BREAKPOINT = 1024; // coincide con el prefijo lg: de Tailwind
+const NAVBAR_SCROLL_OFFSET = 40;
+
+/* Menú móvil */
+
+// Clases de Tailwind que forman cada estado del panel deslizante.
+const MENU_OPEN = ["visible", "opacity-100", "translate-x-0"];
+const MENU_CLOSED = ["invisible", "opacity-0", "translate-x-full"];
+
+function setMenu(open) {
+  links.classList.remove(...(open ? MENU_CLOSED : MENU_OPEN));
+  links.classList.add(...(open ? MENU_OPEN : MENU_CLOSED));
+  menuButton.setAttribute("aria-expanded", String(open));
+  // Evita que el fondo se desplace mientras el panel ocupa la pantalla.
+  document.body.style.overflow = open ? "hidden" : "";
 }
 
-menu.addEventListener("click", handleLlinks);
-links.addEventListener("click", handleLlinks);
+function toggleMenu() {
+  if (window.innerWidth >= MOBILE_BREAKPOINT) return;
+  setMenu(links.classList.contains("translate-x-full"));
+}
 
-window.addEventListener("scroll", function () {
-  window.scrollY > 100 && (navbar.style.background = `rgba(0,0,0,0.9)`);
-  window.scrollY < 100 && (navbar.style.background = `transparent`);
+menuButton.addEventListener("click", toggleMenu);
+// Al pulsar un enlace el panel debe cerrarse antes de saltar a la sección.
+links.addEventListener("click", (event) => {
+  if (event.target.closest("a")) toggleMenu();
 });
 
-let observer = new IntersectionObserver(function (entries, self) {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      intersectionHandler(entry);
-    }
-  });
-}, config);
-
-sections.forEach((section) => {
-  observer.observe(section);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !links.classList.contains("translate-x-full")) setMenu(false);
 });
 
-function intersectionHandler(entry) {
-  const id = entry.target.id;
-  const currentlyActive = document.querySelector(".navbar__links  .active");
-  const shouldBeActive = document.querySelector(
-    ".navbar__links [data-ref=" + id + "]"
+// Al cruzar el breakpoint hay que dejar el panel cerrado. Las clases de estado
+// se conservan siempre: en escritorio las neutralizan los prefijos lg:, y si se
+// quitaran, el <ul> quedaría como una capa fija a pantalla completa tapando el
+// contenido (y sin translate-x-full el siguiente toggle abriría al revés).
+let eraMovil = window.innerWidth < MOBILE_BREAKPOINT;
+
+window.addEventListener("resize", () => {
+  const esMovil = window.innerWidth < MOBILE_BREAKPOINT;
+  if (esMovil === eraMovil) return;
+  eraMovil = esMovil;
+  setMenu(false);
+});
+
+/* Fondo del navbar según el scroll */
+
+const NAVBAR_SCROLLED = ["bg-base/85", "backdrop-blur-md", "border-b", "border-line/60"];
+
+let ticking = false;
+
+function updateNavbar() {
+  const scrolled = window.scrollY > NAVBAR_SCROLL_OFFSET;
+  NAVBAR_SCROLLED.forEach((cls) => navbar.classList.toggle(cls, scrolled));
+  ticking = false;
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateNavbar);
+  },
+  { passive: true }
+);
+
+updateNavbar();
+
+/* Link activo del navbar según la sección visible */
+
+const ACTIVE_LINK = ["text-accent", "bg-accent/10"];
+const IDLE_LINK = ["text-slate-400"];
+
+function paintLink(item, isActive) {
+  const anchor = item?.querySelector("a");
+  if (!anchor) return;
+  ACTIVE_LINK.forEach((cls) => anchor.classList.toggle(cls, isActive));
+  IDLE_LINK.forEach((cls) => anchor.classList.toggle(cls, !isActive));
+}
+
+function setActiveLink(sectionId) {
+  const current = links.querySelector(".active");
+  const next = links.querySelector(`[data-ref="${CSS.escape(sectionId)}"]`);
+  if (!next || current === next) return;
+
+  current?.classList.remove("active");
+  paintLink(current, false);
+  next.classList.add("active");
+  paintLink(next, true);
+}
+
+// Estado inicial: todos apagados salvo el que ya viene marcado en el HTML.
+links.querySelectorAll(".navbar__link").forEach((item) => {
+  paintLink(item, item.classList.contains("active"));
+});
+
+// rootMargin recorta la franja de detección a una banda central, de modo que
+// la sección activa sea la que realmente domina la pantalla.
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .forEach((entry) => setActiveLink(entry.target.id));
+  },
+  { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+);
+
+sections.forEach((section) => observer.observe(section));
+
+/* Año del footer, para que no envejezca solo */
+
+const anio = document.getElementById("anio");
+if (anio) anio.textContent = String(new Date().getFullYear());
+
+/* Animaciones de entrada */
+
+const revealTargets = document.querySelectorAll(".reveal");
+
+// Si el visitante pidió reducir el movimiento, se muestra todo sin animar.
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+  revealTargets.forEach((el) => el.classList.add("opacity-100"));
+} else {
+  revealTargets.forEach((el) => el.classList.add("opacity-0"));
+
+  const revealObserver = new IntersectionObserver(
+    (entries, self) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("opacity-0");
+        entry.target.classList.add("animate-fade-up");
+        self.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
   );
 
-  if (currentlyActive) {
-    currentlyActive.classList.remove("active");
-  }
-  if (shouldBeActive) {
-    shouldBeActive.classList.add("active");
-  }
+  revealTargets.forEach((el) => revealObserver.observe(el));
 }
-
-// window.addEventListener("mousemove", parallax);
-
-// function parallax(e) {
-//   elements.forEach((item) => {
-//     const speed = item.getAttribute("data-speed");
-//     console.log(speed);
-//     const x = (window.innerWidth - e.pageX * speed) / 100;
-//     const y = (window.innerHeight - e.pageY * speed) / 100;
-//     item.style.transform = `translateX(${x}px) translateY(${y}px)`;
-//   });
-// }
-
-ScrollReveal().reveal(".navbar", { delay: 250 });
-ScrollReveal().reveal(".home__profile", { delay: 350 });
-ScrollReveal().reveal(".home__title--primary", { delay: 350 });
-ScrollReveal().reveal(".home__title", { delay: 450 });
-ScrollReveal().reveal(".home__title--secondary", { delay: 550 });
-ScrollReveal().reveal(".section__title", { delay: 250 });
-ScrollReveal().reveal(".section__subtitle", { delay: 350 });
-ScrollReveal().reveal(".about__description", { delay: 350 });
-ScrollReveal().reveal(".about__summary", { delay: 450 });
-ScrollReveal().reveal(".button--cta", { delay: 550 });
-ScrollReveal().reveal(".skill__title", { delay: 450 });
-ScrollReveal().reveal(".skill__item", { delay: 450 });
-ScrollReveal().reveal(".services__item", { delay: 450 });
-ScrollReveal().reveal(".portfolio__item", { delay: 450 });
-ScrollReveal().reveal(".contact__item", { delay: 450 });
-ScrollReveal().reveal(".footer", { delay: 450 });

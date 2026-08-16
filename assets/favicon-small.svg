@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GC">
+<!-- Variante para tamaños pequeños (16/32px). El <GC/> completo se vuelve
+     ilegible ahí, así que solo quedan las siglas, grandes, sobre el azul base
+     con un filo cian que recuerda al logotipo. -->
+<rect width="64" height="64" rx="12" fill="#0b1120"/>
+<rect x="2" y="2" width="60" height="60" rx="11" fill="none" stroke="#22d3ee" stroke-width="3"/>
+<text
+  x="32" y="35"
+  text-anchor="middle" dominant-baseline="middle"
+  font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace"
+  font-size="34" font-weight="700" fill="#ffffff"
+>GC</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="CSS3">
+<!-- Escudo en dos tonos, igual que html5.svg -->
+<path fill="#264DE4" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0z"/>
+<path fill="#2965F1" d="M12 1.85v20.32l6.94-1.97 1.63-18.35z"/>
+<!-- Mitad izquierda de la "3", en gris claro.
+     Vértices tomados del trazado oficial: el brazo superior llega al borde
+     (5.41) pero el central arranca en 8.85, y ese hueco es lo que forma el 3. -->
+<path fill="#EBEBEB" d="M5.41 4.41l.21 2.62H12V4.41zM8.85 9.75l.24 2.57H12V9.75zM12 16.65l-2.96-.81-.18-2.11H6.25l.29 3.85L12 19.29z"/>
+<!-- Mitad derecha, en blanco -->
+<path fill="#FFFFFF" d="M18.59 4.41H12v2.62h3.75l-.26 2.72H12v2.57h3.28l-.37 3.53-2.91.8v2.64l5.37-1.53z"/>
+</svg>
