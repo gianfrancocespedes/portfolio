@@ -1,0 +1,75 @@
+---
+import { Picture } from "astro:assets";
+import perfil from "../assets/profile.jpg";
+import { CV } from "../data/contacto";
+import Icono from "./Icono.astro";
+---
+
+<section id="inicio" class="glow relative overflow-hidden pt-28 pb-20 sm:pt-32 lg:pt-40 lg:pb-28">
+  <div class="relative mx-auto max-w-6xl px-5 sm:px-6">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <div class="reveal text-center lg:text-left">
+        <p class="mb-4 font-mono text-sm text-accent">Hola, soy</p>
+        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Gianfranco Céspedes
+        </h1>
+        <p class="mt-4 text-xl font-medium text-slate-300 sm:text-2xl">
+          Desarrollador Full Stack
+          <span class="text-accent">orientado al backend</span>
+        </p>
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 lg:mx-0">
+          Más de tres años construyendo APIs REST, servicios concurrentes e integraciones para
+          clientes de Perú y España en industrias reguladas. Especializado en
+          <span class="font-medium text-slate-200">Node.js</span> y
+          <span class="font-medium text-slate-200">Go</span>.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <a
+            class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-fondo transition-transform hover:scale-[1.03]"
+            href={CV.href}
+            download={CV.archivo}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icono nombre="descarga" class="h-4 w-4" />
+            Descargar CV
+          </a>
+          <a
+            class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-accent/60 hover:text-white"
+            href="/#contacto"
+          >
+            Contacto
+          </a>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-400 lg:justify-start">
+          <span class="inline-flex items-center gap-2">
+            <Icono nombre="ubicacion" class="h-4 w-4 text-accent" />
+            Lima, Perú
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <Icono nombre="check" class="h-4 w-4 text-accent" />
+            Inglés avanzado
+          </span>
+        </div>
+      </div>
+
+      <div class="reveal flex justify-center lg:justify-end">
+        <div class="relative">
+          <div class="absolute -inset-4 rounded-full bg-linear-to-tr from-accent/25 to-accent2/25 blur-2xl"></div>
+          <Picture
+              class="relative h-[200px] w-[200px] rounded-full border-2 border-line object-cover shadow-2xl sm:h-[260px]"
+              src={perfil}
+              formats={["avif", "webp"]}
+              widths={[200, 400, 540]}
+              sizes="200px"
+              alt="Foto de perfil de Gianfranco Céspedes"
+              loading="eager"
+              fetchpriority="high"
+            />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

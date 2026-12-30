@@ -1,0 +1,34 @@
+---
+const iconos = {
+  menu: { trazo: 2, svg: '<path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />' },
+  descarga: { trazo: 2, svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l4-4m-4 4l-4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />' },
+  ubicacion: { trazo: 2, svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" />' },
+  check: { trazo: 2, svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />' },
+  github: { svg: '<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.21 11.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0024 12c0-6.63-5.37-12-12-12z" />' },
+  web: { trazo: 2, svg: '<circle cx="12" cy="12" r="9" /><path stroke-linecap="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18 15 15 0 010-18z" />' },
+  email: { trazo: 1.8, svg: '<rect x="3" y="5" width="18" height="14" rx="2" /><path stroke-linecap="round" d="M3 7l9 6 9-6" />' },
+  whatsapp: { svg: '<path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z" /><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1110.6 3.1 8.1 8.1 0 01-3.4.8z" />' },
+  linkedin: { svg: '<path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.46-2.2 2.96V21h-4z" />' },
+  flecha: { trazo: 2, svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />' },
+  volver: { trazo: 2, svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6" />' },
+  candado: { trazo: 2, svg: '<rect x="5" y="11" width="14" height="9" rx="2" /><path stroke-linecap="round" d="M8 11V8a4 4 0 018 0v3" />' },
+} satisfies Record<string, { trazo?: number; svg: string }>;
+
+interface Props {
+  nombre: keyof typeof iconos;
+  class?: string;
+}
+
+const { nombre, class: clase = "h-4 w-4" } = Astro.props;
+const icono: { trazo?: number; svg: string } = iconos[nombre];
+---
+
+<svg
+  class={clase}
+  viewBox="0 0 24 24"
+  fill={icono.trazo ? "none" : "currentColor"}
+  stroke={icono.trazo ? "currentColor" : undefined}
+  stroke-width={icono.trazo}
+  aria-hidden="true"
+  set:html={icono.svg}
+/>

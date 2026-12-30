@@ -1,7 +1,7 @@
-const navbar = document.querySelector(".navbar");
-const menuButton = document.querySelector(".navbar__menu");
-const links = document.querySelector(".navbar__links");
-const sections = document.querySelectorAll("main section");
+const navbar = document.querySelector<HTMLElement>(".navbar")!;
+const menuButton = document.querySelector<HTMLButtonElement>(".navbar__menu")!;
+const links = document.querySelector<HTMLElement>(".navbar__links")!;
+const sections = document.querySelectorAll<HTMLElement>("main section[id]");
 
 const MOBILE_BREAKPOINT = 1024; // coincide con el prefijo lg: de Tailwind
 const NAVBAR_SCROLL_OFFSET = 40;
@@ -12,27 +12,30 @@ const NAVBAR_SCROLL_OFFSET = 40;
 const MENU_OPEN = ["visible", "opacity-100", "translate-x-0"];
 const MENU_CLOSED = ["invisible", "opacity-0", "translate-x-full"];
 
-function setMenu(open) {
+function setMenu(open: boolean) {
   links.classList.remove(...(open ? MENU_CLOSED : MENU_OPEN));
   links.classList.add(...(open ? MENU_OPEN : MENU_CLOSED));
   menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
   // Evita que el fondo se desplace mientras el panel ocupa la pantalla.
   document.body.style.overflow = open ? "hidden" : "";
 }
 
+const menuCerrado = () => links.classList.contains("translate-x-full");
+
 function toggleMenu() {
   if (window.innerWidth >= MOBILE_BREAKPOINT) return;
-  setMenu(links.classList.contains("translate-x-full"));
+  setMenu(menuCerrado());
 }
 
 menuButton.addEventListener("click", toggleMenu);
 // Al pulsar un enlace el panel debe cerrarse antes de saltar a la sección.
 links.addEventListener("click", (event) => {
-  if (event.target.closest("a")) toggleMenu();
+  if ((event.target as Element).closest("a")) toggleMenu();
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !links.classList.contains("translate-x-full")) setMenu(false);
+  if (event.key === "Escape" && !menuCerrado()) setMenu(false);
 });
 
 // Al cruzar el breakpoint hay que dejar el panel cerrado. Las clases de estado
@@ -50,7 +53,7 @@ window.addEventListener("resize", () => {
 
 /* Fondo del navbar según el scroll */
 
-const NAVBAR_SCROLLED = ["bg-base/85", "backdrop-blur-md", "border-b", "border-line/60"];
+const NAVBAR_SCROLLED = ["bg-fondo/85", "backdrop-blur-md", "border-b", "border-line/60"];
 
 let ticking = false;
 
@@ -67,24 +70,25 @@ window.addEventListener(
     ticking = true;
     requestAnimationFrame(updateNavbar);
   },
-  { passive: true }
+  { passive: true },
 );
 
 updateNavbar();
 
-/* Link activo del navbar según la sección visible */
+/* Link activo del navbar según la sección visible. En las páginas de proyecto
+   no hay secciones con id, así que se queda el que marca el HTML. */
 
 const ACTIVE_LINK = ["text-accent", "bg-accent/10"];
 const IDLE_LINK = ["text-slate-400"];
 
-function paintLink(item, isActive) {
+function paintLink(item: Element | null, isActive: boolean) {
   const anchor = item?.querySelector("a");
   if (!anchor) return;
   ACTIVE_LINK.forEach((cls) => anchor.classList.toggle(cls, isActive));
   IDLE_LINK.forEach((cls) => anchor.classList.toggle(cls, !isActive));
 }
 
-function setActiveLink(sectionId) {
+function setActiveLink(sectionId: string) {
   const current = links.querySelector(".active");
   const next = links.querySelector(`[data-ref="${CSS.escape(sectionId)}"]`);
   if (!next || current === next) return;
@@ -95,11 +99,6 @@ function setActiveLink(sectionId) {
   paintLink(next, true);
 }
 
-// Estado inicial: todos apagados salvo el que ya viene marcado en el HTML.
-links.querySelectorAll(".navbar__link").forEach((item) => {
-  paintLink(item, item.classList.contains("active"));
-});
-
 // rootMargin recorta la franja de detección a una banda central, de modo que
 // la sección activa sea la que realmente domina la pantalla.
 const observer = new IntersectionObserver(
@@ -108,7 +107,7 @@ const observer = new IntersectionObserver(
       .filter((entry) => entry.isIntersecting)
       .forEach((entry) => setActiveLink(entry.target.id));
   },
-  { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+  { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
 );
 
 sections.forEach((section) => observer.observe(section));
@@ -120,14 +119,23 @@ if (anio) anio.textContent = String(new Date().getFullYear());
 
 /* Animaciones de entrada */
 
-const revealTargets = document.querySelectorAll(".reveal");
-
 // Si el visitante pidió reducir el movimiento, se muestra todo sin animar.
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-  revealTargets.forEach((el) => el.classList.add("opacity-100"));
-} else {
+// Coloca la página en su ancla antes de medir qué se ve y qué no.
+if (location.hash && window.scrollY === 0) {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+if (!prefersReducedMotion) {
+  window.addEventListener("load", () => document.documentElement.classList.add("scroll-suave"));
+
+  // Solo se oculta lo que queda por debajo de la pantalla. Lo que ya se ve debe
+  // seguir visible: al volver de un proyecto, su tarjeta participa en la
+  // transición y no puede estar transparente.
+  const revealTargets = [...document.querySelectorAll(".reveal")].filter(
+    (el) => el.getBoundingClientRect().top >= window.innerHeight,
+  );
   revealTargets.forEach((el) => el.classList.add("opacity-0"));
 
   const revealObserver = new IntersectionObserver(
@@ -139,8 +147,10 @@ if (prefersReducedMotion || !("IntersectionObserver" in window)) {
         self.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
   );
 
   revealTargets.forEach((el) => revealObserver.observe(el));
 }
+
+export {};

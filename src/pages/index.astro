@@ -1,0 +1,22 @@
+---
+import Contacto from "../components/Contacto.astro";
+import Hero from "../components/Hero.astro";
+import Perfil from "../components/Perfil.astro";
+import Proyectos from "../components/Proyectos.astro";
+import Stack from "../components/Stack.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  titulo="Gianfranco Céspedes | Desarrollador Full Stack"
+  descripcion="Gianfranco Céspedes — Desarrollador Full Stack orientado al backend, especializado en Node.js y Go."
+  descripcionSocial="Desarrollador Full Stack orientado al backend — Node.js, Go, AWS y Kafka."
+  seccionActiva="inicio"
+  esperarA="contacto"
+>
+  <Hero />
+  <Perfil />
+  <Stack />
+  <Proyectos />
+  <Contacto />
+</Base>

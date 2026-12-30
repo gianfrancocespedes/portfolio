@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  /* Azules profundos del fondo, de más oscuro a más claro. */
+  --color-fondo: #0b1120;
+  --color-surface: #111a2e;
+  --color-raised: #18233d;
+  --color-line: #22304f;
+  /* Acentos: cian de marca (Go) y violeta de apoyo. */
+  --color-accent: #22d3ee;
+  --color-accent2: #818cf8;
+
+  --animate-fade-up: fadeUp 0.6s ease-out both;
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Las variables las define la Fonts API de Astro (astro.config.mjs). */
+@theme inline {
+  --font-sans: var(--fuente-inter);
+  --font-mono: var(--fuente-mono);
+}
+
+@layer base {
+  html {
+    background: var(--color-fondo);
+  }
+  /* La clase la pone sitio.ts tras cargar. Si estuviera desde el principio, al
+     llegar a /#proyectos desde otra página se bajaría animado desde arriba. */
+  html.scroll-suave {
+    scroll-behavior: smooth;
+  }
+  /* Compensa la altura del navbar fijo al saltar con anclas. */
+  section {
+    scroll-margin-top: 72px;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Resplandor sutil detrás del hero. */
+  .glow::before,
+  .glow::after {
+    content: "";
+    position: absolute;
+    height: 420px;
+    pointer-events: none;
+  }
+  .glow::before {
+    inset: -20% 10% auto -10%;
+    background: radial-gradient(circle at 30% 40%, rgba(34, 211, 238, 0.16), transparent 60%);
+  }
+  .glow::after {
+    inset: auto -10% -30% 30%;
+    background: radial-gradient(circle at 70% 60%, rgba(129, 140, 248, 0.14), transparent 60%);
+  }
+
+  /* Texto que llega desde Markdown en las páginas de proyecto. */
+  .prosa {
+    @apply text-base leading-relaxed text-slate-400;
+  }
+  .prosa h2 {
+    @apply mt-12 mb-4 text-2xl font-bold tracking-tight text-white first:mt-0;
+  }
+  .prosa p {
+    @apply mt-4;
+  }
+  .prosa strong {
+    @apply font-medium text-slate-200;
+  }
+  .prosa ul {
+    @apply mt-4 list-disc space-y-3 pl-5 marker:text-accent;
+  }
+  .prosa code {
+    @apply rounded bg-raised px-1.5 py-0.5 font-mono text-sm text-slate-300;
+  }
+}
+
+/* Transiciones entre páginas, nativas del navegador. Cada tarjeta comparte
+   view-transition-name con la cabecera de su página, y por eso se transforma
+   en ella. Sin soporte, la navegación es la normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.navbar {
+  view-transition-name: navbar;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-group(navbar) {
+  z-index: 10;
+}
+/* Tarjeta y cabecera tienen proporciones distintas: se recortan, no se estiran. */
+::view-transition-old(.tarjeta),
+::view-transition-new(.tarjeta) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+::view-transition-old(.titulo),
+::view-transition-new(.titulo) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left;
+}

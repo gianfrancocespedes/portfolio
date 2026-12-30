@@ -1,0 +1,39 @@
+---
+import { stack } from "../data/stack";
+import Chip from "./Chip.astro";
+import TarjetaTech from "./TarjetaTech.astro";
+---
+
+<section id="stack" class="py-20 lg:py-24">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6">
+    <div class="reveal">
+      <p class="font-mono text-sm text-accent">02. Stack</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Tecnologías que manejo</h2>
+    </div>
+
+    <div class="mt-12 space-y-10">
+      {
+        stack.map(({ nombre, tecnologias, chips }) => (
+          <div class="reveal">
+            <h3 class="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-wider text-slate-400">
+              {nombre}
+              <span class="h-px flex-1 bg-line" />
+            </h3>
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+              {tecnologias.map((tecnologia) => (
+                <TarjetaTech {...tecnologia} />
+              ))}
+            </div>
+            {chips && (
+              <div class="mt-4 flex flex-wrap gap-2">
+                {chips.map((chip) => (
+                  <Chip>{chip}</Chip>
+                ))}
+              </div>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

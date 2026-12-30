@@ -1,0 +1,96 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Texto más corto para la vista previa al compartir. */
+  descripcionSocial?: string;
+  tipo?: "website" | "article";
+  /** Sección del navbar que aparece marcada al cargar. */
+  seccionActiva?: string;
+  indexar?: boolean;
+  /** Id que debe existir antes del primer pintado, para que la transición
+      encuentre las tarjetas al volver de un proyecto. */
+  esperarA?: string;
+}
+
+const {
+  titulo,
+  descripcion,
+  descripcionSocial = descripcion,
+  tipo = "website",
+  seccionActiva,
+  indexar = true,
+  esperarA,
+} = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#0b1120" />
+    {
+      indexar ? (
+        <>
+          <link rel="canonical" href={url} />
+          <link rel="sitemap" href="/sitemap-index.xml" />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcionSocial} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:site_name" content="Gianfranco Céspedes | Desarrollador Full Stack" />
+    <meta property="og:url" content={url} />
+    <!-- 1200x630 es la proporción 1.91:1 que esperan Open Graph y el
+         twitter:card summary_large_image. -->
+    <meta property="og:image" content={new URL("/assets/thumbnail.jpg", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Portafolio de Gianfranco Céspedes, desarrollador Full Stack orientado al backend"
+    />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- La variante compacta cubre 16px, donde el logo completo es ilegible. -->
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/assets/favicon-small.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.svg" />
+
+    {esperarA && <link rel="expect" href={`#${esperarA}`} blocking="render" />}
+
+    <Font cssVariable="--fuente-inter" preload />
+    <Font cssVariable="--fuente-mono" />
+  </head>
+
+  <body class="bg-fondo font-sans text-slate-200 antialiased">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-fondo"
+      >Saltar al contenido</a
+    >
+    <Navbar activa={seccionActiva} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/sitio";
+    </script>
+  </body>
+</html>

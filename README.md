@@ -7,7 +7,7 @@ Desarrollador Full Stack orientado al backend · Node.js y Go
 
 [![Ver sitio](https://img.shields.io/badge/Ver_sitio-gianfrancocespedes.dev-22d3ee?style=for-the-badge&logo=googlechrome&logoColor=white)](https://gianfrancocespedes.dev) [![LinkedIn](https://img.shields.io/badge/LinkedIn-gianfrancocespedes-0e76a8?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gianfrancocespedes)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Sin build](https://img.shields.io/badge/build-ninguno-22d3ee?style=flat-square)
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 
 </div>
 
@@ -15,68 +15,82 @@ Desarrollador Full Stack orientado al backend · Node.js y Go
 
 ## 📖 Sobre el proyecto
 
-Sitio de una sola página que reúne mi perfil profesional, el stack de tecnologías
-que manejo y los proyectos que desarrollo. Está construido **sin paso de compilación,
-sin gestor de paquetes y sin dependencias locales**: son dos archivos y una carpeta
-de recursos que cualquier servidor estático puede publicar tal cual.
-
-Esa restricción es deliberada. Un portafolio debe poder abrirse, entenderse y
-desplegarse años después sin pelearse con un `node_modules` roto.
+Sitio estático que reúne mi perfil profesional, las tecnologías que manejo y los
+proyectos que desarrollo, con una página de detalle para cada uno. Está hecho con
+Astro y no usa ningún framework de interfaz: lo que llega al navegador es HTML, CSS
+y un script pequeño.
 
 ## ✨ Características
 
 | | |
 |---|---|
 | 🎨 | **Tema oscuro** con acento cian y tipografías Inter + JetBrains Mono |
-| 📱 | **Diseño responsive** verificado en 5 anchos, de 390 px a 1280 px |
-| ⚡ | **Sin build ni dependencias** — se sirve como HTML estático |
-| 🧩 | **29 iconos SVG propios**, sin fuentes de iconos externas |
+| 📱 | **Diseño responsive**, de 390 px a 1280 px |
+| 🧱 | **Bento grid** de proyectos, cada uno con su página |
+| 🎞️ | **View transitions nativas** entre la tarjeta y la página del proyecto |
+| 🔒 | **Enlaces a GitHub según visibilidad**: el build solo enlaza los repos públicos |
 | ♿ | Navegación por teclado, `aria-*` en el menú y respeto por `prefers-reduced-motion` |
-| 🔗 | Metadatos Open Graph con vista previa de 1200×630 |
-| 🛡️ | Degradación elegante si el CDN de Tailwind no carga |
+| 🔗 | Metadatos Open Graph por página y sitemap |
 
 ## 🛠️ Stack
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript_vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-
-Tailwind se carga desde su **CDN**, que compila las clases en el navegador. Es la
-pieza que permite prescindir del paso de compilación; a cambio añade JavaScript en
-tiempo de ejecución, así que la página incluye un CSS mínimo de respaldo por si el
-CDN no responde.
-
-Las tipografías —Inter para el texto y JetBrains Mono para los detalles de
-código— se sirven desde Google Fonts. No hay más dependencias externas: los
-iconos son SVG propios, sin fuentes de iconos de terceros.
+| Tecnología | Uso |
+|---|---|
+| [Astro](https://astro.build) 7 | Generación del sitio, colección de proyectos, imágenes y fuentes |
+| [Tailwind CSS](https://tailwindcss.com) 4 | Estilos, con el tema definido en CSS |
+| TypeScript 6 | Tipos del contenido y del script |
+| Cloudflare Pages | Alojamiento |
 
 ## 📂 Estructura
 
 ```
 .
-├── index.html          Contenido y estilos (clases Tailwind + componentes)
-├── index.js            Menú, scroll-spy, animaciones de entrada
-└── assets/
-    ├── tech/           29 logos de tecnologías en SVG
-    ├── favicon.svg     Logotipo <GC/> · variante compacta para 16 px
-    ├── profile.*       Foto del hero en JPG y WebP
-    ├── thumbnail.jpg   Vista previa social (1200×630)
-    └── CV_Gianfranco_Cespedes.pdf
+├── public/assets/        CV, favicons y vista previa social
+└── src/
+    ├── assets/           Foto, logos de tecnologías y capturas
+    ├── components/       Secciones y piezas de la interfaz
+    ├── content/proyectos Un archivo Markdown por proyecto
+    ├── data/             Stack y datos de contacto
+    ├── layouts/          Estructura común y metadatos
+    ├── lib/repos.ts      Consulta la visibilidad de los repos
+    ├── pages/            Portada, proyectos y 404
+    ├── scripts/          Menú, sección activa y animaciones de entrada
+    └── styles/           Tema, estilos globales y transiciones
 ```
 
 ## 🚀 Uso local
 
-Al no haber compilación, basta con servir la carpeta por HTTP:
+Requiere Node.js 22.23.4 o superior; la versión recomendada está en `.nvmrc`.
 
 ```bash
 git clone https://github.com/gianfrancocespedes/portfolio.git
 cd portfolio
-python -m http.server 8000
+nvm use
+npm ci
+npm run dev
 ```
 
-Y abrir <http://localhost:8000>.
+El sitio queda en <http://localhost:4321>.
 
-> [!NOTE]
-> Conviene servirlo por HTTP en lugar de abrir el archivo directamente: el
-> elemento `<picture>` y la descarga del CV no se comportan igual bajo `file://`.
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run check` | Comprueba los tipos y el contenido |
+| `npm run build` | Genera el sitio en `dist/` |
+| `npm run preview` | Sirve lo generado en `dist/` |
+
+## ➕ Añadir un proyecto
+
+Crea un archivo en `src/content/proyectos/`. El nombre del archivo será su URL y el
+esquema de `src/content.config.ts` indica los campos. `orden` y `tamano` deciden su
+lugar en el bento grid.
+
+## 🔒 Visibilidad de los repositorios
+
+Durante el build se consulta cada repositorio en GitHub, sin credenciales. Si es
+público, se muestra su enlace; si es privado, aparece «Código privado». Si GitHub no
+da una respuesta clara, el despliegue en Cloudflare falla y sigue en línea la versión
+anterior. Tras cambiar la visibilidad de un repo hay que volver a desplegar.
 
 ## 🧭 Secciones
 
@@ -85,7 +99,7 @@ Y abrir <http://localhost:8000>.
 | **Inicio** | Presentación, foto y descarga del CV |
 | **Perfil** | Trayectoria, formación e idiomas |
 | **Stack** | Tecnologías por categoría: lenguajes, backend, frontend, cloud, bases de datos |
-| **Proyectos** | Desarrollo propio, con enlaces al repositorio y a la demo |
+| **Proyectos** | Desarrollo propio, con una página de detalle por proyecto |
 | **Contacto** | Correo, WhatsApp, LinkedIn y GitHub |
 
 ## 📬 Contacto
