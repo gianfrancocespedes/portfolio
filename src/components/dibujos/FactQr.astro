@@ -1,0 +1,84 @@
+---
+// Matriz de ejemplo del repo. Q está redondeada a dos decimales.
+const matrices = [
+  { nombre: "A", filas: [["12", "−51"], ["6", "167"], ["−4", "24"]] },
+  { nombre: "Q", signo: "=", filas: [["0,86", "−0,39"], ["0,43", "0,90"], ["−0,29", "0,17"]] },
+  { nombre: "R", signo: "·", filas: [["14", "21"], ["0", "175"]] },
+];
+---
+
+<div class="igualdad">
+  {
+    matrices.map(({ nombre, signo, filas }) => (
+      <>
+        {signo && <span class="signo">{signo}</span>}
+        <div class:list={["matriz", `matriz-${nombre}`]}>
+          <div class="valores">
+            {filas.flat().map((valor) => (
+              <span class:list={{ cero: valor === "0" }}>{valor}</span>
+            ))}
+          </div>
+          <p class="font-mano">{nombre}</p>
+        </div>
+      </>
+    ))
+  }
+</div>
+
+<style>
+  .igualdad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 24rem;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .valores {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.3rem 0.6rem;
+    padding: 0.35rem 0.5rem;
+    border: solid var(--color-gris);
+    border-width: 0 1.5px;
+    border-radius: 8px;
+    text-align: right;
+  }
+  .matriz p {
+    margin-top: 0.3rem;
+    text-align: center;
+    font-size: 1.2em;
+    line-height: 1.3;
+    color: var(--color-gris);
+  }
+  .matriz-Q,
+  .matriz-R {
+    opacity: calc(0.8 + 0.2 * var(--paso));
+  }
+  .cero {
+    border-radius: 3px;
+    color: color-mix(in srgb, var(--color-cinta) calc(var(--paso) * 100%), var(--color-tinta));
+    font-weight: 800;
+  }
+  @container dibujo (max-width: 320px) {
+    .igualdad {
+      font-size: 0.8125rem;
+    }
+    .valores {
+      gap: 0.3rem 0.4rem;
+      padding: 0.3rem 0.35rem;
+    }
+  }
+  @container dibujo (min-width: 480px) {
+    .igualdad {
+      max-width: 36rem;
+      font-size: 1.375rem;
+    }
+  }
+  .signo {
+    padding-bottom: 1.6rem;
+    font-size: 1.25rem;
+    color: var(--color-gris);
+  }
+</style>

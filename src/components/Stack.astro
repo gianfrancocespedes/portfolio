@@ -1,36 +1,23 @@
 ---
 import { stack } from "../data/stack";
-import Chip from "./Chip.astro";
-import TarjetaTech from "./TarjetaTech.astro";
+import LogoTech from "./LogoTech.astro";
 ---
 
-<section id="stack" class="py-20 lg:py-24">
-  <div class="mx-auto max-w-6xl px-5 sm:px-6">
-    <div class="reveal">
-      <p class="font-mono text-sm text-accent">02. Stack</p>
-      <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Tecnologías que manejo</h2>
-    </div>
+<section id="stack" class="oscura overflow-x-clip pt-28 pb-20 lg:pt-44 lg:pb-28">
+  <div class="contenedor">
+    <h2 class="titular" data-fantasma="Stack">Tecnologías que manejo</h2>
 
-    <div class="mt-12 space-y-10">
+    <div class="mt-14 grid gap-x-20 gap-y-16 lg:grid-cols-2">
       {
-        stack.map(({ nombre, tecnologias, chips }) => (
-          <div class="reveal">
-            <h3 class="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-wider text-slate-400">
-              {nombre}
-              <span class="h-px flex-1 bg-line" />
-            </h3>
-            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        stack.map(({ nombre, tecnologias, tambien }) => (
+          <div>
+            <h3 class="font-mano text-2xl">{nombre}</h3>
+            <ul class="mt-6 grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-x-3 gap-y-8">
               {tecnologias.map((tecnologia) => (
-                <TarjetaTech {...tecnologia} />
+                <LogoTech {...tecnologia} />
               ))}
-            </div>
-            {chips && (
-              <div class="mt-4 flex flex-wrap gap-2">
-                {chips.map((chip) => (
-                  <Chip>{chip}</Chip>
-                ))}
-              </div>
-            )}
+            </ul>
+            {tambien && <p class="mt-6 max-w-[52ch] text-gris">También {tambien}.</p>}
           </div>
         ))
       }

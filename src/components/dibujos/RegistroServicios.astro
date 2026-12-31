@@ -1,0 +1,45 @@
+---
+const POR_HOJA = 18;
+const IMPRESAS = 11;
+---
+
+<div class="impresion">
+  <div class="hoja">
+    {
+      Array.from({ length: POR_HOJA }, (_, i) => (
+        <span class:list={{ impresa: i < IMPRESAS }} style={i < IMPRESAS ? undefined : `--turno: ${i - IMPRESAS}`} />
+      ))
+    }
+  </div>
+  <p class="font-mano">18 tarjetas<br />por hoja A4</p>
+</div>
+
+<style>
+  .impresion {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+  .hoja {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    width: 9rem;
+    aspect-ratio: 210 / 297;
+    padding: 8px;
+    border: 2px solid var(--color-tinta);
+    border-radius: 3px;
+    background: var(--color-hoja);
+  }
+  .hoja span {
+    --lleno: clamp(0, calc(var(--paso) * 7 - var(--turno, -1)), 1);
+    border: 1px solid var(--color-linea);
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--color-tinta) calc(var(--lleno) * 100%), var(--color-hoja));
+  }
+  p {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--color-gris);
+  }
+</style>

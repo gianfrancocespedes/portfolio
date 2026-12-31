@@ -1,0 +1,11 @@
+---
+import { LOGO } from "../data/logo";
+
+interface Props {
+  class?: string;
+}
+---
+
+<svg class:list={["w-auto", Astro.props.class]} viewBox={LOGO.viewBox} fill="currentColor" aria-hidden="true">
+  <path d={LOGO.d}></path>
+</svg>

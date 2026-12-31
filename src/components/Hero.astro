@@ -1,75 +1,313 @@
 ---
-import { Picture } from "astro:assets";
-import perfil from "../assets/profile.jpg";
 import { CV } from "../data/contacto";
 import Icono from "./Icono.astro";
+import Retrato from "./Retrato.astro";
+
+// Sale del portátil, pasa por cada etiqueta y se mete en la mesa.
+const CABLE =
+  "M-110 410 H8 C62 410 -6 268 14 190 C40 110 40 84 120 84 S380 60 385 120 S360 175 296 155 S110 160 70 200 S50 262 128 248 S400 210 392 285 S350 345 304 332 S170 325 170 362 S330 372 350 384 S362 415 362 438";
+
+// Lo que cuelga del cable. Las posiciones son porcentajes de la escena.
+const etiquetas = [
+  { texto: "APIs REST", x: 30, y: 20, giro: -4 },
+  { texto: "Servicios en Go", x: 74, y: 37, giro: 3 },
+  { texto: "Eventos con Kafka", x: 32, y: 59, giro: 2 },
+  { texto: "PostgreSQL", x: 76, y: 79, giro: -3 },
+];
 ---
 
-<section id="inicio" class="glow relative overflow-hidden pt-28 pb-20 sm:pt-32 lg:pt-40 lg:pb-28">
-  <div class="relative mx-auto max-w-6xl px-5 sm:px-6">
-    <div class="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
-      <div class="reveal text-center lg:text-left">
-        <p class="mb-4 font-mono text-sm text-accent">Hola, soy</p>
-        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Gianfranco Céspedes
-        </h1>
-        <p class="mt-4 text-xl font-medium text-slate-300 sm:text-2xl">
-          Desarrollador Full Stack
-          <span class="text-accent">orientado al backend</span>
-        </p>
-        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 lg:mx-0">
-          Más de tres años construyendo APIs REST, servicios concurrentes e integraciones para
-          clientes de Perú y España en industrias reguladas. Especializado en
-          <span class="font-medium text-slate-200">Node.js</span> y
-          <span class="font-medium text-slate-200">Go</span>.
-        </p>
+<section id="inicio" class="portada">
+  <h1>
+    <span class="nombre">Gianfranco</span>
+    <span class="apellido">Céspedes</span>
+  </h1>
 
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-          <a
-            class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-fondo transition-transform hover:scale-[1.03]"
-            href={CV.href}
-            download={CV.archivo}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icono nombre="descarga" class="h-4 w-4" />
-            Descargar CV
-          </a>
-          <a
-            class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-accent/60 hover:text-white"
-            href="/#contacto"
-          >
-            Contacto
-          </a>
-        </div>
-
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-400 lg:justify-start">
-          <span class="inline-flex items-center gap-2">
-            <Icono nombre="ubicacion" class="h-4 w-4 text-accent" />
-            Lima, Perú
-          </span>
-          <span class="inline-flex items-center gap-2">
-            <Icono nombre="check" class="h-4 w-4 text-accent" />
-            Inglés avanzado
-          </span>
-        </div>
-      </div>
-
-      <div class="reveal flex justify-center lg:justify-end">
-        <div class="relative">
-          <div class="absolute -inset-4 rounded-full bg-linear-to-tr from-accent/25 to-accent2/25 blur-2xl"></div>
-          <Picture
-              class="relative h-[200px] w-[200px] rounded-full border-2 border-line object-cover shadow-2xl sm:h-[260px]"
-              src={perfil}
-              formats={["avif", "webp"]}
-              widths={[200, 400, 540]}
-              sizes="200px"
-              alt="Foto de perfil de Gianfranco Céspedes"
-              loading="eager"
-              fetchpriority="high"
-            />
-        </div>
-      </div>
+  <div class="datos">
+    <p class="font-mano text-xl leading-snug sm:text-2xl">Desarrollador Full Stack orientado al backend</p>
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <a class="boton boton-cable" href={CV.href} download={CV.archivo} target="_blank" rel="noopener noreferrer">
+        <Icono nombre="descarga" />
+        Descargar CV
+      </a>
+      <a class="enlace py-2" href="/#contacto">Escríbeme</a>
     </div>
+    <p class="mt-5 text-gris">Lima, Perú. Inglés avanzado.</p>
+  </div>
+
+  <div class="persona">
+    <Retrato />
+  </div>
+  <span class="toma" aria-hidden="true"></span>
+
+  <div class="escena">
+    <svg viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        class="funda"
+        d={CABLE}
+      ></path>
+      <path
+        class="cable"
+        d={CABLE}
+      ></path>
+      <path
+        class="paquete"
+        pathLength="100"
+        d={CABLE}
+      ></path>
+    </svg>
+    <ul>
+      {
+        etiquetas.map(({ texto, x, y, giro }) => (
+          <li class="font-mano" style={`left: ${x}%; top: ${y}%; --giro: ${giro}deg`}>
+            {texto}
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
+
+<style>
+  .portada {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 5rem 1.25rem 0;
+    overflow: clip;
+    border-bottom: 1.75rem solid var(--color-banda);
+  }
+  h1 {
+    display: contents;
+    font-family: var(--font-titular);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .nombre {
+    font-size: calc((100vw - 2.5rem) / 4.5);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    /* La G trae más aire a la izquierda que la C del apellido. */
+    margin-left: -0.03em;
+  }
+  .apellido {
+    font-size: 15vw;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .persona {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: min(62vw, 20rem);
+    margin-top: 0.75rem;
+  }
+  /* La mesa. En escritorio pasa a cerrar la portada entera. */
+  .persona::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: -100vw;
+    width: 200vw;
+    height: 0.75rem;
+    background: var(--color-banda);
+  }
+  .datos {
+    order: 1;
+    margin-top: 2.25rem;
+  }
+  .escena {
+    position: relative;
+    order: 2;
+    height: 21rem;
+    margin: 1rem -1.25rem 0;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  path {
+    fill: none;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .funda {
+    stroke: var(--color-tinta);
+    stroke-width: 9px;
+  }
+  .cable {
+    stroke: var(--color-cable);
+    stroke-width: 5px;
+  }
+  /* Una petición que recorre el cable, una vez. */
+  .paquete {
+    stroke: var(--color-cinta);
+    stroke-width: 5px;
+    stroke-dasharray: 4 200;
+    stroke-dashoffset: 5;
+    animation: recorrer 4.5s 4.8s cubic-bezier(0.45, 0, 0.4, 1) both;
+  }
+  @keyframes recorrer {
+    to {
+      stroke-dashoffset: -101;
+    }
+  }
+  /* Tramo del cable entre el portátil y el borde del retrato. */
+  .toma {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toma::before {
+      animation: enchufar 0.3s 4.5s ease-out both;
+    }
+  }
+  @keyframes enchufar {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+
+  .escena li {
+    position: absolute;
+    padding: 0.55rem 0.95rem;
+    border: 2px solid var(--color-tinta);
+    border-radius: 3px;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    background: var(--color-hoja);
+    transform: translate(-50%, -50%) rotate(var(--giro));
+  }
+  .escena li::before {
+    content: "";
+    position: absolute;
+    top: -0.7rem;
+    left: 50%;
+    width: 2.6rem;
+    height: 1.05rem;
+    background: var(--color-cinta);
+    transform: translateX(-50%) rotate(calc(var(--giro) * -2));
+  }
+
+  @media (max-width: 359px) {
+    .escena li {
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* Tableta: los datos y el retrato, uno al lado del otro. */
+  @media (min-width: 640px) {
+    .portada {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      grid-template-rows: auto auto 1fr auto;
+      column-gap: 2rem;
+      padding-inline: 2.5rem;
+    }
+    .nombre {
+      grid-area: 1 / 1 / 2 / 3;
+      font-size: calc((100vw - 5rem) / 4.5);
+    }
+    .apellido {
+      grid-area: 2 / 1;
+      font-size: 10vw;
+    }
+    .datos {
+      grid-area: 3 / 1;
+      margin-top: 1.25rem;
+    }
+    .persona {
+      grid-area: 2 / 2 / 4 / 3;
+      width: 100%;
+    }
+    .escena {
+      grid-area: 4 / 1 / 5 / 3;
+      margin: 3rem 0 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .portada {
+      --alto: clamp(38rem, 100svh, 58rem);
+      --ancho: min(calc(var(--alto) * 0.53), 40vw, 31rem);
+      grid-template-columns: minmax(0, 1fr) var(--ancho) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 2rem;
+      height: var(--alto);
+      max-width: 88rem;
+      margin-inline: auto;
+      padding: 4.5rem 2.5rem 0;
+      overflow: visible;
+      border: 0;
+    }
+    /* La mesa va de lado a lado aunque el contenido tenga un ancho máximo. */
+    .portada::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      right: calc(50% - 50vw);
+      bottom: 0;
+      left: calc(50% - 50vw);
+      height: 1.75rem;
+      background: var(--color-banda);
+    }
+    .nombre {
+      grid-area: 1 / 1 / 2 / 4;
+      justify-self: start;
+      font-size: min(calc((100vw - 5rem) / 4.5), 18.4rem, calc(var(--alto) * 0.4));
+      line-height: 1.14;
+    }
+    .apellido {
+      grid-area: 2 / 1;
+      font-size: clamp(3.5rem, 6.4vw, 6rem);
+    }
+    .datos {
+      grid-area: 2 / 1;
+      align-self: start;
+      margin-top: clamp(4.6rem, 8.2vw, 7.6rem);
+    }
+    .persona {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: end;
+      width: 112%;
+      margin: 0 -6% calc(1.75rem - 2px);
+    }
+    /* Misma caja que .escena, para quedar a la altura del cable. */
+    .toma {
+      position: relative;
+      z-index: 1;
+      grid-area: 2 / 3;
+      align-self: end;
+      display: block;
+      height: 100%;
+      max-height: 26rem;
+      margin-bottom: 1.75rem;
+      pointer-events: none;
+    }
+    .toma::before {
+      content: "";
+      position: absolute;
+      bottom: calc(2.381% - 4.5px);
+      left: calc(-2rem - var(--ancho) * 0.216);
+      width: calc(2rem + var(--ancho) * 0.216 + 5px);
+      height: 9px;
+      border: 2px solid var(--color-tinta);
+      border-width: 2px 0 2px 5px;
+      background: var(--color-cable);
+    }
+    .persona::after {
+      display: none;
+    }
+    .escena {
+      grid-area: 2 / 3;
+      align-self: end;
+      height: 100%;
+      max-height: 26rem;
+      margin: 0 0 1.75rem;
+    }
+  }
+</style>

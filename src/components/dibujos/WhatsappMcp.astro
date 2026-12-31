@@ -1,0 +1,59 @@
+---
+import Icono from "../Icono.astro";
+---
+
+<div class="aviso">
+  <p class="para"><Icono nombre="candado" class="h-4 w-4 shrink-0" />Solo a tu número</p>
+  <p class="mensaje">
+    Tienes un correo urgente: el pago vence hoy.
+    <svg viewBox="0 0 22 12" aria-hidden="true"><path pathLength="1" d="M1 6.5l4 4L13 1.5M9 10.5L17.5 1.5"></path></svg>
+  </p>
+  <p class="agente font-mano">Lo escribe el agente</p>
+</div>
+
+<style>
+  .aviso {
+    width: 100%;
+    line-height: 1.35;
+  }
+  .para {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem 0.25rem;
+    border: 1.5px dashed var(--color-gris);
+    border-radius: var(--radius-nodo);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .mensaje {
+    position: relative;
+    margin: 0.7rem 0 0 auto;
+    width: 88%;
+    padding: 0.6rem 2.4rem 0.6rem 0.8rem;
+    border-radius: 12px 12px 2px 12px;
+    font-weight: 600;
+    color: var(--color-sobre-cable);
+    background: var(--color-cable);
+    transform: translateY(calc((1 - var(--paso)) * 6px));
+  }
+  .mensaje svg {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: 1.35rem;
+    fill: none;
+    stroke: var(--color-suave);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--paso));
+    /* Sin esto queda un punto visible al empezar el trazo. */
+    opacity: min(1, calc(var(--paso) * 8));
+  }
+  .agente {
+    margin-top: 0.4rem;
+    text-align: right;
+    font-size: 1rem;
+    color: var(--color-gris);
+  }
+</style>

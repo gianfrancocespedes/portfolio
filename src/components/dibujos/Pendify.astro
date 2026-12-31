@@ -1,0 +1,118 @@
+---
+const dias = [
+  { nombre: "Lunes", tareas: [["Comprar café", true], ["Pagar la luz", true], ["Correr 5 km", true], ["Lavar la ropa", true], ["Preparar reunión", true]] },
+  { nombre: "Martes", tareas: [["Revisar informe", true], ["Reservar mesa", true], ["Comprar pan", true], ["Llamar al banco", true]] },
+  { nombre: "Miércoles", tareas: [["Enviar informe", true], ["Llamar a Ana", false, "mueve"], ["Leer un rato", false], ["Ordenar fotos", false]] },
+  { nombre: "Jueves", tareas: [["Dentista", false], ["", false, "hueco"], ["Regar plantas", false], ["Hacer compra", false], ["Pagar alquiler", false]] },
+  { nombre: "Viernes", tareas: [["Cine", false], ["Hacer maleta", false], ["Cargar cámara", false]] },
+] as const;
+---
+
+<div class="semana">
+  {
+    dias.map(({ nombre, tareas }) => (
+      <div class="dia">
+        <p>{nombre}</p>
+        <ul>
+          {tareas.map(([texto, hecha, papel]) => (
+            <li class:list={[papel, { hecha }]}>{texto}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .semana {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-self: stretch;
+    width: 100%;
+  }
+  .dia {
+    min-width: 0;
+    border-left: 1.5px solid var(--color-linea);
+  }
+  .dia p {
+    padding: 0 0.7rem 0.4rem;
+    font-weight: 700;
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    height: 3.1em;
+    padding: 0.35rem 0.5rem 0 0.7rem;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    color: var(--color-tinta);
+  }
+  li::before {
+    content: "";
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1.5px solid var(--color-gris);
+    border-radius: 3px;
+  }
+  .hecha {
+    color: var(--color-gris);
+    text-decoration: line-through;
+  }
+  .hecha::before {
+    border-color: var(--color-cable);
+    background: var(--color-cable);
+  }
+  .hueco {
+    visibility: hidden;
+  }
+  /* La tarea pasa al día siguiente: una columna exacta, más el borde. */
+  .mueve {
+    position: relative;
+    z-index: 1;
+    border-radius: var(--radius-nodo);
+    background: var(--color-cable);
+    color: var(--color-sobre-cable);
+    font-weight: 700;
+    transform: translateX(calc(var(--paso) * (100% + 1.5px)));
+  }
+  .mueve::before {
+    border-color: var(--color-suave);
+  }
+  @container dibujo (min-width: 640px) {
+    .dia p {
+      padding-bottom: 1.1rem;
+      font-size: 1.25rem;
+    }
+    li {
+      height: 5.2em;
+      padding-top: 0.6rem;
+      font-size: 1.0625rem;
+    }
+  }
+  @container dibujo (max-width: 560px) {
+    li:nth-child(n + 5) {
+      display: none;
+    }
+    .semana {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .dia:first-child,
+    .dia:last-child {
+      display: none;
+    }
+    .dia p,
+    li {
+      padding-left: 0.45rem;
+      padding-right: 0.2rem;
+    }
+    .dia p {
+      font-size: 0.9375rem;
+    }
+    li {
+      gap: 0.3rem;
+      font-size: 0.875rem;
+    }
+  }
+</style>

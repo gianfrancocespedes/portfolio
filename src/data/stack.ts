@@ -2,13 +2,13 @@ export interface Tecnologia {
   nombre: string;
   /** Archivo en src/assets/tech/. */
   logo: string;
-  alt?: string;
 }
 
 export interface Categoria {
   nombre: string;
   tecnologias: Tecnologia[];
-  chips?: string[];
+  /** Lo que no tiene logo, como frase. */
+  tambien?: string;
 }
 
 export const stack: Categoria[] = [
@@ -31,7 +31,7 @@ export const stack: Categoria[] = [
       { nombre: "NestJS", logo: "nestjs.svg" },
       { nombre: "Apache Kafka", logo: "kafka.svg" },
     ],
-    chips: ["Express", "Fastify", "APIs RESTful", "Microservicios", "Arquitecturas orientadas a eventos"],
+    tambien: "Express, Fastify, APIs REST, microservicios y arquitecturas orientadas a eventos",
   },
   {
     nombre: "Frontend",
@@ -39,8 +39,8 @@ export const stack: Categoria[] = [
       { nombre: "React", logo: "react.svg" },
       { nombre: "Vue", logo: "vue.svg" },
       { nombre: "Astro", logo: "astro.svg" },
-      { nombre: "HTML", logo: "html5.svg", alt: "HTML5" },
-      { nombre: "CSS", logo: "css3.svg", alt: "CSS3" },
+      { nombre: "HTML", logo: "html5.svg" },
+      { nombre: "CSS", logo: "css3.svg" },
     ],
   },
   {
@@ -53,7 +53,7 @@ export const stack: Categoria[] = [
       { nombre: "Git", logo: "git.svg" },
       { nombre: "GitHub", logo: "github.svg" },
     ],
-    chips: ["Lambda", "API Gateway", "S3", "R2", "Testing automatizado"],
+    tambien: "Lambda, API Gateway, S3, R2 y pruebas automatizadas",
   },
   {
     nombre: "Bases de datos",
@@ -67,7 +67,7 @@ export const stack: Categoria[] = [
   {
     nombre: "Herramientas",
     tecnologias: [
-      { nombre: "VS Code", logo: "vsc.png", alt: "Visual Studio Code" },
+      { nombre: "VS Code", logo: "vsc.png" },
       { nombre: "Figma", logo: "figma.png" },
       { nombre: "Notion", logo: "notion.png" },
     ],

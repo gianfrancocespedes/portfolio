@@ -1,0 +1,83 @@
+---
+// Permisos de consulta según src/config/roles.js del frontend. Gerencia hereda
+// los de operaciones, cobranzas y ventas.
+const roles = ["Gerencia", "Operaciones", "Cobranzas", "Ventas", "Asesores"];
+const areas = [
+  { nombre: "Avances", ven: [1, 2, 4] },
+  { nombre: "Pagos", ven: [1, 2] },
+  { nombre: "Ventas", ven: [1, 2, 3] },
+  { nombre: "Reportes", ven: [1, 2] },
+  { nombre: "WhatsApp", ven: [0] },
+];
+---
+
+<table>
+  <thead>
+    <tr>
+      <td></td>
+      {roles.map((rol) => <th scope="col"><span>{rol}</span></th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      areas.map(({ nombre, ven }) => (
+        <tr>
+          <th scope="row">{nombre}</th>
+          {roles.map((_, i) => (
+            <td>
+              <span class:list={["celda", ven.includes(i) ? "ve" : i === 0 && "hereda"]} />
+            </td>
+          ))}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+  th {
+    font-weight: 600;
+    color: var(--color-gris);
+  }
+  thead th {
+    padding: 0 0.15rem 0.45rem;
+    text-align: center;
+  }
+  tbody th {
+    padding-right: 0.6rem;
+    text-align: left;
+    color: var(--color-tinta);
+  }
+  td {
+    padding: 0.16rem;
+  }
+  .celda {
+    display: block;
+    height: 1.35rem;
+    border-radius: 4px;
+    background: var(--color-suave);
+  }
+  .ve {
+    background: var(--color-cable);
+  }
+  .hereda {
+    background: color-mix(in srgb, var(--color-cable) calc(var(--paso) * 100%), var(--color-suave));
+    box-shadow: inset 0 0 0 1.5px var(--color-cable);
+  }
+  @container dibujo (max-width: 400px) {
+    thead th {
+      vertical-align: bottom;
+    }
+    thead span {
+      display: inline-block;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+  }
+</style>

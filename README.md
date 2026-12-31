@@ -5,7 +5,7 @@
 **Portafolio personal de Gianfranco Céspedes**
 Desarrollador Full Stack orientado al backend · Node.js y Go
 
-[![Ver sitio](https://img.shields.io/badge/Ver_sitio-gianfrancocespedes.dev-22d3ee?style=for-the-badge&logo=googlechrome&logoColor=white)](https://gianfrancocespedes.dev) [![LinkedIn](https://img.shields.io/badge/LinkedIn-gianfrancocespedes-0e76a8?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gianfrancocespedes)
+[![Ver sitio](https://img.shields.io/badge/Ver_sitio-gianfrancocespedes.dev-c92a1e?style=for-the-badge&logo=googlechrome&logoColor=white)](https://gianfrancocespedes.dev) [![LinkedIn](https://img.shields.io/badge/LinkedIn-gianfrancocespedes-0e76a8?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gianfrancocespedes)
 
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 
@@ -18,14 +18,17 @@ Desarrollador Full Stack orientado al backend · Node.js y Go
 Sitio estático que reúne mi perfil profesional, las tecnologías que manejo y los
 proyectos que desarrollo, con una página de detalle para cada uno. Está hecho con
 Astro y no usa ningún framework de interfaz: lo que llega al navegador es HTML, CSS
-y un script pequeño.
+y unos pocos scripts pequeños.
 
 ## ✨ Características
 
 | | |
 |---|---|
-| 🎨 | **Tema oscuro** con acento cian y tipografías Inter + JetBrains Mono |
-| 📱 | **Diseño responsive**, de 390 px a 1280 px |
+| 🎨 | **Papel, tinta y un cable de red** que sale del portátil en la portada y acaba enchufado al correo |
+| 🖋️ | **Retrato que se dibuja solo** al cargar, trazo a trazo, con máscaras SVG y CSS |
+| ✏️ | **Un dibujo o una captura por proyecto**; los dibujos son HTML y CSS y se completan al pasar el ratón |
+| ⚙️ | **Demostración interactiva** de la cola sin conexión en la página de Pendify |
+| 📱 | **Diseño responsive**, de 320 px a 1920 px |
 | 🧱 | **Bento grid** de proyectos, cada uno con su página |
 | 🎞️ | **View transitions nativas** entre la tarjeta y la página del proyecto |
 | 🔒 | **Enlaces a GitHub según visibilidad**: el build solo enlaza los repos públicos |
@@ -47,14 +50,14 @@ y un script pequeño.
 .
 ├── public/assets/        CV, favicons y vista previa social
 └── src/
-    ├── assets/           Foto, logos de tecnologías y capturas
+    ├── assets/           Retrato, logos de tecnologías y capturas
     ├── components/       Secciones y piezas de la interfaz
     ├── content/proyectos Un archivo Markdown por proyecto
     ├── data/             Stack y datos de contacto
     ├── layouts/          Estructura común y metadatos
-    ├── lib/repos.ts      Consulta la visibilidad de los repos
+    ├── lib/              Visibilidad de los repos y registro de dibujos
     ├── pages/            Portada, proyectos y 404
-    ├── scripts/          Menú, sección activa y animaciones de entrada
+    ├── scripts/          Menú, sección activa y demostración de Pendify
     └── styles/           Tema, estilos globales y transiciones
 ```
 
@@ -82,8 +85,13 @@ El sitio queda en <http://localhost:4321>.
 ## ➕ Añadir un proyecto
 
 Crea un archivo en `src/content/proyectos/`. El nombre del archivo será su URL y el
-esquema de `src/content.config.ts` indica los campos. `orden` y `tamano` deciden su
-lugar en el bento grid.
+esquema de `src/content.config.ts` indica los campos. `orden` y `columnas` (5, 7 o 12
+de las 12 de la cuadrícula) deciden su lugar en el bento grid.
+
+Cada nodo de `arquitectura` lleva un `tipo` (`cliente`, `servicio`, `datos` o `externo`)
+que decide su color y su borde. La tarjeta muestra el dibujo del proyecto, un componente
+de `src/components/dibujos/` registrado por id en `src/lib/dibujos.ts`; si no tiene, muestra
+su primera captura.
 
 ## 🔒 Visibilidad de los repositorios
 
@@ -96,10 +104,10 @@ anterior. Tras cambiar la visibilidad de un repo hay que volver a desplegar.
 
 | Sección | Contenido |
 |---|---|
-| **Inicio** | Presentación, foto y descarga del CV |
+| **Inicio** | Nombre, retrato, descarga del CV y especialidades |
+| **Proyectos** | Desarrollo propio, con una página de detalle por proyecto |
 | **Perfil** | Trayectoria, formación e idiomas |
 | **Stack** | Tecnologías por categoría: lenguajes, backend, frontend, cloud, bases de datos |
-| **Proyectos** | Desarrollo propio, con una página de detalle por proyecto |
 | **Contacto** | Correo, WhatsApp, LinkedIn y GitHub |
 
 ## 📬 Contacto

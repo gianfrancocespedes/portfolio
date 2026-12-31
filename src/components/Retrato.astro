@@ -1,0 +1,214 @@
+---
+import color from "../assets/retrato/color.webp";
+import lineasImagen from "../assets/retrato/lineas.webp";
+import rasgosImagen from "../assets/retrato/rasgos.webp";
+import { LOGO } from "../data/logo";
+import { lineas, rasgos, rayados, silueta, type Trazo } from "../data/retrato";
+
+// Se dibuja al cargar, en este orden: papel y líneas, pelo, ropa, piel, rasgos y
+// portátil. Las imágenes ya están acabadas; lo que se anima son las máscaras,
+// hechas con los mismos trazos. Sin animación se ve el retrato completo.
+const INICIO = { lineas: 0.35, rasgos: 2.75 };
+const vista = { x: -62.5, y: 8.125, width: 665, height: 711.875 };
+
+const tiempo = (inicio: number, duracion: number) => `--t:${+inicio.toFixed(2)}s;--d:${duracion}s`;
+const secuencia = (trazos: Trazo[], desde: number) =>
+  trazos.map(([d, inicio, duracion, grosor]) => ({ d, grosor, style: tiempo(desde + inicio, duracion) }));
+
+// [zigzag, grosor, inicio, duración]. Cada zona lleva una pasada suelta y otra que la cierra.
+type Pasada = [string, number, number, number];
+const papel: Pasada[] = [
+  [rayados.papel[0], 9, 0.3, 1.05],
+  [rayados.papel[1], 46, 0.9, 0.7],
+];
+const relleno: Pasada[] = [
+  [rayados.pelo[0], 4.5, 1.75, 0.75],
+  [rayados.pelo[1], 11, 2.15, 0.7],
+  [rayados.ropa[0], 7, 1.95, 0.8],
+  [rayados.ropa[1], 7, 2.05, 0.8],
+  [rayados.ropaFin[0], 23, 2.5, 0.7],
+  [rayados.ropaFin[1], 23, 2.6, 0.7],
+  [rayados.piel[0], 30, 2.3, 0.75],
+  [rayados.cuello[0], 20, 2.5, 0.3],
+  [rayados.cuello[1], 20, 2.55, 0.3],
+  [rayados.cuello[2], 24, 2.6, 0.4],
+  [rayados.camisa[0], 18, 2.65, 0.5],
+];
+---
+
+<svg
+  class="retrato"
+  viewBox="-62 8 664 712"
+  role="img"
+  aria-label="Retrato dibujado de Gianfranco Céspedes, con camisa azul y camiseta blanca, detrás de un portátil"
+>
+  <defs>
+    <mask id="r-papel" maskUnits="userSpaceOnUse" x="-80" y="-10" width="700" height="740">
+      {papel.map(([d, grosor, t, dur]) => <path class="trazo" {d} stroke-width={grosor} style={tiempo(t, dur)} pathLength="100" />)}
+      <rect class="cierre" {...vista} style="--t:1.35s;--d:.35s"></rect>
+    </mask>
+    <mask id="r-lineas" maskUnits="userSpaceOnUse" {...vista}>
+      {
+        secuencia(lineas, INICIO.lineas).map(({ d, grosor, style }) => (
+          <path class="trazo" {d} stroke-width={grosor} {style} pathLength="100" />
+        ))
+      }
+      <path class="trazo" d={rayados.mechones[0]} stroke-width="24" style="--t:1.05s;--d:.6s" pathLength="100"></path>
+      <rect class="cierre" {...vista} style="--t:1.75s;--d:.2s"></rect>
+    </mask>
+    <mask id="r-color" maskUnits="userSpaceOnUse" {...vista}>
+      {relleno.map(([d, grosor, t, dur]) => <path class="trazo" {d} stroke-width={grosor} style={tiempo(t, dur)} pathLength="100" />)}
+      <rect class="cierre" {...vista} style="--t:3.1s;--d:.4s"></rect>
+    </mask>
+    <mask id="r-rasgos" maskUnits="userSpaceOnUse" {...vista}>
+      {
+        secuencia(rasgos, INICIO.rasgos).map(({ d, grosor, style }) => (
+          <path class="trazo" {d} stroke-width={grosor} {style} pathLength="100" />
+        ))
+      }
+      <rect class="cierre" {...vista} style="--t:4s;--d:.25s"></rect>
+    </mask>
+    <mask id="r-tapa" maskUnits="userSpaceOnUse" x="-10" y="0" width="440" height="250">
+      <path class="trazo" d={rayados.portatil[0]} stroke-width="26" style="--t:3.35s;--d:.5s" pathLength="100"></path>
+      <rect class="cierre" x="-10" y="0" width="440" height="250" style="--t:3.75s;--d:.1s"></rect>
+    </mask>
+    <mask id="r-metal" maskUnits="userSpaceOnUse" x="-10" y="0" width="440" height="250">
+      <path class="trazo" d={rayados.portatilColor[0]} stroke-width="8" style="--t:3.8s;--d:.6s" pathLength="100"></path>
+      <rect class="cierre" x="-10" y="0" width="440" height="250" style="--t:4.2s;--d:.35s"></rect>
+    </mask>
+  </defs>
+
+  <g class="capa papel" mask="url(#r-papel)" style="--t:.3s">{silueta.map((d) => <path {d} />)}</g>
+  <image href={lineasImagen.src} class="capa" {...vista} mask="url(#r-lineas)" style="--t:.35s"></image>
+  <image href={color.src} class="capa" {...vista} mask="url(#r-color)" style="--t:1.75s"></image>
+  <image href={rasgosImagen.src} class="capa" {...vista} mask="url(#r-rasgos)" style="--t:2.75s"></image>
+
+  <g transform="translate(93.6 512.2) scale(0.84)">
+    <g class="capa" mask="url(#r-tapa)" style="--t:3.35s">
+      <path class="hoja-portatil" d="M40 18Q41 6 54 6H366Q379 6 380 18L394 224L416 224Q414 246 396 246H24Q6 246 4 224L26 224Z"></path>
+    </g>
+    <g class="capa" mask="url(#r-metal)" style="--t:3.8s">
+      <path class="tapa" d="M40 18Q41 6 54 6H366Q379 6 380 18L394 224H26Z"></path>
+      <path class="brillo" d="M54 20H200L150 212H41Z"></path>
+      <path class="base" d="M4 224H416Q414 246 396 246H24Q6 246 4 224Z"></path>
+    </g>
+    <path class="tinta trazo" d="M26 224L40 18Q41 6 54 6H366Q379 6 380 18L394 224" pathLength="100" style="--t:3.4s;--d:.45s"></path>
+    <path class="tinta trazo" d="M416 224H4Q6 246 24 246H396Q414 246 416 224" pathLength="100" style="--t:3.65s;--d:.35s"></path>
+    <g transform="rotate(-3 210 118)">
+      <g class="pegatina">
+        <rect x="136" y="84" width="148" height="66" rx="12"></rect>
+        <path class="logo" d={LOGO.d} transform="translate(210 117) scale(0.4) translate(-150 36)"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<script is:inline>
+  // El trazado espera a que las imágenes estén listas, y como mucho 2,5 s.
+  (() => {
+    const svg = document.querySelector(".retrato");
+    const seguir = () => svg.classList.remove("en-espera");
+    svg.classList.add("en-espera");
+    Promise.allSettled([...svg.querySelectorAll("image")].map((imagen) => imagen.decode())).then(seguir);
+    setTimeout(seguir, 2500);
+    // Safari recalcula cada máscara en cada fotograma: se quitan al terminar.
+    svg.addEventListener("animationend", ({ target }) => {
+      if (!target.matches(".cierre")) return;
+      const mascara = target.closest("mask");
+      svg.querySelector(`[mask="url(#${mascara.id})"]`)?.removeAttribute("mask");
+      mascara.remove();
+    });
+  })();
+</script>
+
+<style>
+  .retrato {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .trazo {
+    fill: none;
+    stroke: white;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100 110;
+  }
+  .cierre {
+    fill: white;
+  }
+  .papel {
+    fill: var(--color-hoja);
+    stroke: var(--color-hoja);
+    stroke-width: 20;
+    stroke-linejoin: round;
+  }
+  .hoja-portatil {
+    fill: var(--color-hoja);
+  }
+  .tapa {
+    fill: var(--color-linea);
+  }
+  .brillo {
+    fill: var(--color-fantasma);
+    opacity: 0.45;
+  }
+  .base {
+    fill: var(--color-fantasma);
+  }
+  .tinta,
+  .pegatina rect {
+    stroke: var(--color-tinta);
+    stroke-width: 4;
+  }
+  .pegatina {
+    transform-origin: 210px 117px;
+  }
+  .pegatina rect {
+    fill: var(--color-hoja);
+  }
+  .logo {
+    fill: var(--color-tinta);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .trazo {
+      animation: trazar var(--d) var(--t) cubic-bezier(0.35, 0.1, 0.4, 1) both;
+    }
+    .cierre {
+      animation: cerrar var(--d) var(--t) linear both;
+    }
+    .capa {
+      animation: aparecer 1ms var(--t) both;
+    }
+    .pegatina {
+      animation: pegar 0.35s 4.35s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+    }
+    .en-espera :is(.capa, .trazo, .cierre, .pegatina) {
+      animation-play-state: paused;
+    }
+  }
+  /* El trazo empieza fuera del guion para que la punta redonda no deje un punto. */
+  @keyframes trazar {
+    from {
+      stroke-dashoffset: 104;
+    }
+  }
+  @keyframes aparecer {
+    from {
+      visibility: hidden;
+    }
+  }
+  @keyframes cerrar {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pegar {
+    from {
+      opacity: 0;
+      transform: scale(1.35);
+    }
+  }
+</style>

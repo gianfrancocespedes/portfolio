@@ -1,92 +1,61 @@
----
-// Habilidades blandas del CV
-const habilidades = [
-  "Metodologías ágiles",
-  "Clean Code",
-  "Liderazgo de equipos",
-  "Comunicación con cliente",
-  "Resolución de problemas",
-  "Adaptación al cambio"
-];
----
+<section id="perfil" class="overflow-x-clip pb-24 lg:pt-16 lg:pb-32">
+  <div class="contenedor">
+    <h2 class="titular pt-20" data-fantasma="Perfil">Sobre mí</h2>
 
-<section id="perfil" class="border-t border-line/60 bg-surface/40 py-20 lg:py-24">
-  <div class="mx-auto max-w-6xl px-5 sm:px-6">
-    <div class="reveal">
-      <p class="font-mono text-sm text-accent">01. Perfil</p>
-      <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Sobre mí</h2>
-    </div>
-
-    <div class="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
-      <div class="reveal space-y-5 text-base leading-relaxed text-slate-400">
+    <div class="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-12">
+      <p class="font-titular text-3xl leading-snug font-bold sm:text-4xl sm:leading-snug lg:col-span-5">
+        Más de tres años construyendo APIs REST, servicios concurrentes e integraciones para clientes de Perú y España
+        en industrias reguladas. Especializado en Node.js y Go.
+      </p>
+      <div class="max-w-[66ch] space-y-5 text-gris lg:col-span-7 [&_strong]:font-bold [&_strong]:text-tinta">
         <p>
-          Soy desarrollador Full Stack orientado al backend, especializado en
-          <span class="font-medium text-slate-200">Node.js</span> y
-          <span class="font-medium text-slate-200">Go</span>. Construyo APIs REST y
-          microservicios con <span class="font-medium text-slate-200">Express</span>,
-          <span class="font-medium text-slate-200">NestJS</span> y
-          <span class="font-medium text-slate-200">Fastify</span> sobre
-          <span class="font-medium text-slate-200">TypeScript</span>, y servicios concurrentes en
-          Go apoyados en goroutines y channels, con pruebas automatizadas.
+          Soy desarrollador Full Stack orientado al backend, especializado en <strong>Node.js</strong> y
+          <strong>Go</strong>. Construyo APIs REST y microservicios con <strong>Express</strong>,
+          <strong>NestJS</strong> y <strong>Fastify</strong> sobre <strong>TypeScript</strong>, y servicios
+          concurrentes en Go apoyados en goroutines y channels, con pruebas automatizadas.
         </p>
         <p>
-          En la capa de datos modelo y optimizo consultas sobre
-          <span class="font-medium text-slate-200">PostgreSQL</span>,
-          <span class="font-medium text-slate-200">MongoDB</span>,
-          <span class="font-medium text-slate-200">MySQL</span> e
-          <span class="font-medium text-slate-200">Informix</span>. Para integrar sistemas trabajo
-          con arquitecturas orientadas a eventos y mensajería con
-          <span class="font-medium text-slate-200">Apache Kafka</span>, y despliego componentes
-          serverless en <span class="font-medium text-slate-200">AWS</span> —Lambda, API Gateway y
-          S3— además de <span class="font-medium text-slate-200">Cloudflare</span> y
-          <span class="font-medium text-slate-200">Railway</span>, contenerizando los servicios
-          con <span class="font-medium text-slate-200">Docker</span>.
+          En la capa de datos modelo y optimizo consultas sobre <strong>PostgreSQL</strong>,
+          <strong>MongoDB</strong>, <strong>MySQL</strong> e <strong>Informix</strong>. Para integrar
+          sistemas trabajo con arquitecturas orientadas a eventos y mensajería con <strong>Apache
+          Kafka</strong>, y despliego componentes serverless en <strong>AWS</strong> (Lambda, API Gateway y
+          S3) además de <strong>Cloudflare</strong> y <strong>Railway</strong>, contenerizando los servicios
+          con <strong>Docker</strong>.
         </p>
         <p>
-          Del lado del cliente construyo interfaces con
-          <span class="font-medium text-slate-200">React</span>,
-          <span class="font-medium text-slate-200">Vue</span> y
-          <span class="font-medium text-slate-200">Astro</span>, integrándolas con las APIs y los
-          flujos de negocio de cada proyecto. Go es además mi lenguaje de referencia en el
-          desarrollo propio que mantengo de forma constante.
+          Del lado del cliente construyo interfaces con <strong>React</strong>, <strong>Vue</strong> y
+          <strong>Astro</strong>, integrándolas con las APIs y los flujos de negocio de cada proyecto. Go es
+          además mi lenguaje de referencia en el desarrollo propio que mantengo de forma constante.
         </p>
         <p>
-          Escribo cada línea de código con un propósito: que el software mejore la vida de las
-          personas. Creo que la tecnología debe estar al servicio de todos, no solo de unos
-          pocos, y que su mayor valor está en simplificar el día a día de quienes la usan. Me
-          motiva construir un país más conectado y accesible, donde la tecnología sea un puente
-          real hacia el crecimiento de las personas.
+          Escribo cada línea de código con un propósito: que el software mejore la vida de las personas.
+          Creo que la tecnología debe estar al servicio de todos, no solo de unos pocos, y que su mayor
+          valor está en simplificar el día a día de quienes la usan. Me motiva construir un país más
+          conectado y accesible, donde la tecnología sea un puente real hacia el crecimiento de las
+          personas.
         </p>
       </div>
+    </div>
 
-      <div class="reveal space-y-4">
-        <div class="rounded-2xl border border-line bg-surface p-6">
-          <p class="font-mono text-xs uppercase tracking-wider text-accent">Formación</p>
-          <p class="mt-3 font-semibold text-white">Ingeniería de Sistemas</p>
-          <p class="mt-1 text-sm text-slate-400">
-            Universidad Nacional Mayor de San Marcos
-          </p>
-          <p class="mt-2 text-sm text-slate-400">2018 – 2022 · Tercio superior de la facultad</p>
-        </div>
-        <div class="rounded-2xl border border-line bg-surface p-6">
-          <p class="font-mono text-xs uppercase tracking-wider text-accent">Idiomas</p>
-          <p class="mt-3 text-sm text-slate-300">Español <span class="text-slate-400">— nativo</span></p>
-          <p class="mt-1 text-sm text-slate-300">
-            Inglés <span class="text-slate-400">— avanzado (becado por el ICPNA)</span>
-          </p>
-        </div>
+    <dl class="mt-16 grid gap-6 md:grid-cols-3 lg:gap-8">
+      <div class="hoja cinta p-6">
+        <dt class="font-mano text-xl">Formación</dt>
+        <dd class="mt-2 text-gris">
+          Ingeniería de Sistemas, Universidad Nacional Mayor de San Marcos. De 2018 a 2022, en el tercio superior de la
+          facultad.
+        </dd>
       </div>
-    </div>
-
-    <!-- Habilidades blandas del CV -->
-    <div class="reveal mt-10 flex flex-wrap gap-2">
-      {
-        habilidades.map((habilidad) => (
-          <span class="rounded-full border border-line bg-raised px-3 py-1.5 text-sm text-slate-300">
-            {habilidad}
-          </span>
-        ))
-      }
-    </div>
+      <div class="hoja cinta p-6">
+        <dt class="font-mano text-xl">Idiomas</dt>
+        <dd class="mt-2 text-gris">Español nativo e inglés avanzado, becado por el ICPNA.</dd>
+      </div>
+      <div class="hoja cinta p-6">
+        <dt class="font-mano text-xl">Forma de trabajar</dt>
+        <dd class="mt-2 text-gris">
+          Metodologías ágiles, Clean Code, liderazgo de equipos, comunicación con el cliente, resolución de problemas y
+          adaptación al cambio.
+        </dd>
+      </div>
+    </dl>
   </div>
 </section>

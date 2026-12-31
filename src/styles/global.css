@@ -1,93 +1,268 @@
 @import "tailwindcss";
 
 @theme {
-  /* Azules profundos del fondo, de más oscuro a más claro. */
-  --color-fondo: #0b1120;
-  --color-surface: #111a2e;
-  --color-raised: #18233d;
-  --color-line: #22304f;
-  /* Acentos: cian de marca (Go) y violeta de apoyo. */
-  --color-accent: #22d3ee;
-  --color-accent2: #818cf8;
+  /* Papel y tinta. */
+  --color-hoja: oklch(99.2% 0.003 268);
+  --color-suave: oklch(95.6% 0.011 268);
+  --color-fantasma: oklch(94.4% 0.012 268);
+  --color-linea: oklch(74% 0.04 268);
+  --color-gris: oklch(44% 0.045 268);
+  --color-tinta: oklch(25% 0.08 272);
+  /* El cable: lo que está en marcha, los enlaces y el botón principal. */
+  --color-cable: oklch(55% 0.2 29);
+  --color-cable-hondo: oklch(46% 0.17 29);
+  --color-sobre-cable: oklch(99.2% 0.003 268);
+  /* La cinta adhesiva y el almacenamiento. */
+  --color-cinta: oklch(86% 0.13 90);
+  /* No cambian dentro de .oscura. */
+  --color-banda: oklch(25% 0.08 272);
+  --color-tinta-fija: oklch(25% 0.08 272);
 
-  --animate-fade-up: fadeUp 0.6s ease-out both;
-
-  @keyframes fadeUp {
-    0% {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-seccion: clamp(3.25rem, 9vw, 7.5rem);
+  --text-seccion--line-height: 1.05;
+  --radius-panel: 12px;
+  --radius-nodo: 6px;
 }
 
 /* Las variables las define la Fonts API de Astro (astro.config.mjs). */
 @theme inline {
-  --font-sans: var(--fuente-inter);
-  --font-mono: var(--fuente-mono);
+  --font-sans: var(--fuente-figtree);
+  --font-titular: var(--fuente-antonio);
+  --font-mano: var(--fuente-shantell);
 }
 
 @layer base {
-  html {
-    background: var(--color-fondo);
+  html,
+  body {
+    overflow-x: clip;
   }
-  /* La clase la pone sitio.ts tras cargar. Si estuviera desde el principio, al
-     llegar a /#proyectos desde otra página se bajaría animado desde arriba. */
+  html {
+    background: var(--color-hoja);
+  }
+  /* La clase la pone sitio.ts tras cargar. */
   html.scroll-suave {
     scroll-behavior: smooth;
   }
   /* Compensa la altura del navbar fijo al saltar con anclas. */
   section {
-    scroll-margin-top: 72px;
+    scroll-margin-top: 64px;
+  }
+  h1,
+  h2,
+  h3 {
+    min-width: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
   }
   button {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-cable);
     outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Resplandor sutil detrás del hero. */
-  .glow::before,
-  .glow::after {
-    content: "";
+  /* Banda de tinta: los mismos componentes, con los colores invertidos. */
+  .oscura {
+    --color-hoja: oklch(25% 0.08 272);
+    --color-suave: oklch(34% 0.085 272);
+    --color-fantasma: oklch(30% 0.085 272);
+    --color-linea: oklch(55% 0.07 270);
+    --color-gris: oklch(83% 0.035 270);
+    --color-tinta: oklch(98% 0.005 268);
+    --color-cable: oklch(72% 0.17 32);
+    --color-cable-hondo: oklch(82% 0.11 34);
+    --color-sobre-cable: oklch(25% 0.08 272);
+    color: var(--color-tinta);
+    background: var(--color-banda);
+  }
+
+  /* Título de sección, con la misma palabra enorme detrás. */
+  .titular {
+    position: relative;
+    z-index: 0;
+    font-family: var(--font-titular);
+    font-size: var(--text-seccion);
+    line-height: var(--text-seccion--line-height);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .titular::before {
+    content: attr(data-fantasma) / "";
     position: absolute;
-    height: 420px;
+    z-index: -1;
+    bottom: -0.02em;
+    left: 0.35em;
+    font-size: 2.6em;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--color-fantasma);
     pointer-events: none;
   }
-  .glow::before {
-    inset: -20% 10% auto -10%;
-    background: radial-gradient(circle at 30% 40%, rgba(34, 211, 238, 0.16), transparent 60%);
+
+  .contenedor {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
-  .glow::after {
-    inset: auto -10% -30% 30%;
-    background: radial-gradient(circle at 70% 60%, rgba(129, 140, 248, 0.14), transparent 60%);
+  @media (min-width: 640px) {
+    .contenedor {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--color-tinta);
+    border-radius: var(--radius-nodo);
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+  .boton:hover {
+    color: var(--color-hoja);
+    background: var(--color-tinta);
+  }
+  .boton:active {
+    transform: translateY(1px);
+  }
+  .boton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .boton-cable {
+    color: var(--color-sobre-cable);
+    border-color: var(--color-cable);
+    background: var(--color-cable);
+  }
+  .boton-cable:hover {
+    color: var(--color-sobre-cable);
+    border-color: var(--color-cable-hondo);
+    background: var(--color-cable-hondo);
+  }
+
+  .enlace {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-cable);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: color 0.15s;
+  }
+  .enlace:hover,
+  .enlace:active {
+    color: var(--color-cable);
+  }
+
+  /* Trozo de papel con contorno de tinta. */
+  .hoja {
+    border: 2px solid var(--color-tinta);
+    border-radius: var(--radius-panel);
+    background: var(--color-hoja);
+  }
+  .cinta {
+    position: relative;
+  }
+  .cinta::after {
+    content: "";
+    position: absolute;
+    top: -0.9rem;
+    right: 2rem;
+    width: 6rem;
+    height: 1.7rem;
+    background: var(--color-cinta);
+    clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
+    transform: rotate(5deg);
+    pointer-events: none;
+  }
+
+  /* Pieza de un sistema. El tipo se distingue por el borde y no solo por color. */
+  .nodo {
+    border: 2px solid var(--color-tinta);
+    border-radius: var(--radius-nodo);
+    background: var(--color-hoja);
+  }
+  .nodo[data-tipo="servicio"] {
+    border-color: var(--color-cable);
+  }
+  .nodo[data-tipo="datos"] {
+    border-top: 6px double var(--color-tinta);
+    background: color-mix(in srgb, var(--color-cinta) 30%, var(--color-hoja));
+  }
+  .nodo[data-tipo="externo"] {
+    border-style: dashed;
+    border-color: var(--color-gris);
+  }
+
+  /* Los dibujos leen --paso, de 0 (reposo) a 1 (acción completa). */
+  .tarjeta {
+    --paso: 0;
+    transition: --paso 0.6s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .tarjeta:hover,
+  .tarjeta:focus-within,
+  .dibujo-completo {
+    --paso: 1;
+  }
+  @media (hover: none) {
+    .tarjeta {
+      --paso: 1;
+    }
   }
 
   /* Texto que llega desde Markdown en las páginas de proyecto. */
   .prosa {
-    @apply text-base leading-relaxed text-slate-400;
+    @apply max-w-[66ch] text-base text-gris;
   }
   .prosa h2 {
-    @apply mt-12 mb-4 text-2xl font-bold tracking-tight text-white first:mt-0;
+    @apply mt-16 mb-5 font-titular text-4xl leading-tight font-bold text-tinta first:mt-0;
+  }
+  .prosa h3 {
+    @apply mt-9 text-xl leading-snug font-bold text-tinta;
   }
   .prosa p {
-    @apply mt-4;
+    @apply mt-3;
+  }
+  .prosa h3 + p {
+    @apply mt-2;
   }
   .prosa strong {
-    @apply font-medium text-slate-200;
+    @apply font-bold text-tinta;
   }
   .prosa ul {
-    @apply mt-4 list-disc space-y-3 pl-5 marker:text-accent;
+    @apply mt-4 list-disc space-y-2.5 pl-5 marker:text-cable;
   }
   .prosa code {
-    @apply rounded bg-raised px-1.5 py-0.5 font-mono text-sm text-slate-300;
+    @apply rounded bg-suave px-1.5 py-0.5 text-tinta;
+    font-family: inherit;
+  }
+}
+
+@property --paso {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
   }
 }
 

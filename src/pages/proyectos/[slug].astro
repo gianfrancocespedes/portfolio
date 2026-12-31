@@ -2,7 +2,10 @@
 import { Image } from "astro:assets";
 import { type CollectionEntry, render } from "astro:content";
 import Chip from "../../components/Chip.astro";
+import DibujoProyecto from "../../components/DibujoProyecto.astro";
 import DiagramaArquitectura from "../../components/DiagramaArquitectura.astro";
+import RecorridoPendify from "../../components/RecorridoPendify.astro";
+import { tieneDibujo } from "../../lib/dibujos";
 import EnlacesProyecto from "../../components/EnlacesProyecto.astro";
 import EstadoProyecto from "../../components/EstadoProyecto.astro";
 import Icono from "../../components/Icono.astro";
@@ -25,9 +28,10 @@ export async function getStaticPaths() {
 
 const { proyecto, anterior, siguiente } = Astro.props;
 const { id, data } = proyecto;
+// Sin dibujo propio, la cabecera ya enseña la primera captura.
+const capturas = tieneDibujo(id) ? data.capturas : data.capturas.slice(1);
 const { Content } = await render(proyecto);
-const panel = "rounded-2xl border border-line bg-surface p-6";
-const rotulo = "font-mono text-xs tracking-wider text-accent uppercase";
+const panel = "hoja p-6";
 ---
 
 <Base
@@ -36,9 +40,9 @@ const rotulo = "font-mono text-xs tracking-wider text-accent uppercase";
   tipo="article"
   seccionActiva="proyectos"
 >
-  <div class="mx-auto max-w-6xl px-5 pt-24 pb-20 sm:px-6 lg:pt-28">
+  <div class="contenedor pt-24 pb-24 lg:pt-28">
     <a
-      class="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-white"
+      class="inline-flex items-center gap-2 enlace py-1"
       href="/#proyectos"
     >
       <Icono nombre="volver" />
@@ -46,50 +50,55 @@ const rotulo = "font-mono text-xs tracking-wider text-accent uppercase";
     </a>
 
     <header
-      class="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-10"
+      class="dibujo-completo hoja cinta mt-8 grid items-center gap-x-14 gap-y-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:p-14"
       style={`view-transition-name: proyecto-${id}; view-transition-class: tarjeta`}
     >
-      <div class="flex flex-wrap items-center gap-3">
-        <p class="font-mono text-sm text-accent">{data.subtitulo}</p>
-        {data.estado === "en-desarrollo" && <EstadoProyecto />}
+      <div>
+        <h1 class="font-titular text-5xl leading-tight font-bold sm:text-6xl lg:text-7xl lg:leading-tight">
+          <span class="inline-block" style={`view-transition-name: titulo-${id}; view-transition-class: titulo`}
+            >{data.titulo}</span
+          >
+        </h1>
+        <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p class="font-mano text-xl">{data.subtitulo}</p>
+          {data.estado === "en-desarrollo" && <EstadoProyecto />}
+        </div>
+        <p class="mt-5 max-w-[56ch] text-lg leading-relaxed text-gris">{data.resumen}</p>
+        <div class="mt-5">
+          <EnlacesProyecto repos={data.repos} demo={data.demo} />
+        </div>
       </div>
-      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-        <span class="inline-block" style={`view-transition-name: titulo-${id}; view-transition-class: titulo`}
-          >{data.titulo}</span
-        >
-      </h1>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">{data.resumen}</p>
-      <div class="mt-6">
-        <EnlacesProyecto repos={data.repos} demo={data.demo} />
-      </div>
+      <DibujoProyecto proyecto={proyecto} />
     </header>
 
+    {id === "pendify" && <RecorridoPendify />}
+
     {
-      data.capturas.length > 0 && (
-        <div class:list={["mt-6 grid gap-6", { "md:grid-cols-2": data.capturas.length > 1 }]}>
-          {data.capturas.map(({ imagen, alt }) => (
+      capturas.length > 0 && (
+        <div class:list={["mt-6 grid gap-6", { "md:grid-cols-2": capturas.length > 1, "max-w-4xl": capturas.length === 1 }]}>
+          {capturas.map(({ imagen, alt }) => (
             <Image
-              class="h-auto w-full rounded-2xl border border-line"
+              class="h-auto w-full rounded-panel border-2 border-tinta"
               src={imagen}
               alt={alt}
               widths={[640, 960, 1280, 1920]}
-              sizes="(min-width: 1152px) 1104px, 92vw"
+              sizes="(min-width: 1312px) 1232px, 92vw"
             />
           ))}
         </div>
       )
     }
 
-    <div class="mt-12 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+    <div class="mt-16 grid gap-14 lg:grid-cols-[1.6fr_1fr]">
       <div class="prosa min-w-0">
         <Content />
       </div>
 
-      <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
+      <aside class="min-w-0 space-y-5 lg:sticky lg:top-24 lg:self-start">
         {
           data.arquitectura.length > 0 && (
             <div class={panel}>
-              <h2 class={rotulo}>Arquitectura</h2>
+              <h2 class="font-titular text-3xl font-bold">Arquitectura</h2>
               <div class="mt-4">
                 <DiagramaArquitectura niveles={data.arquitectura} />
               </div>
@@ -97,7 +106,7 @@ const rotulo = "font-mono text-xs tracking-wider text-accent uppercase";
           )
         }
         <div class={panel}>
-          <h2 class={rotulo}>Tecnologías</h2>
+          <h2 class="font-titular text-3xl font-bold">Tecnologías</h2>
           <div class="mt-4 flex flex-wrap gap-2">
             {data.tecnologias.map((tecnologia) => <Chip>{tecnologia}</Chip>)}
           </div>
@@ -105,23 +114,23 @@ const rotulo = "font-mono text-xs tracking-wider text-accent uppercase";
       </aside>
     </div>
 
-    <nav class="mt-16 grid gap-4 border-t border-line/60 pt-8 sm:grid-cols-2" aria-label="Otros proyectos">
+    <nav class="mt-16 grid gap-4 sm:grid-cols-2" aria-label="Otros proyectos">
       {
         anterior && (
-          <a class={`${panel} transition-colors hover:border-accent/40`} href={`/proyectos/${anterior.id}/`}>
-            <span class="text-sm text-slate-400">Anterior</span>
-            <span class="mt-1 block font-semibold text-white">{anterior.data.titulo}</span>
+          <a class={`${panel} transition-colors hover:bg-suave active:bg-fantasma`} href={`/proyectos/${anterior.id}/`}>
+            <span class="text-gris">Anterior</span>
+            <span class="mt-1 block font-titular text-2xl font-bold">{anterior.data.titulo}</span>
           </a>
         )
       }
       {
         siguiente && (
           <a
-            class={`${panel} transition-colors hover:border-accent/40 sm:col-start-2 sm:text-right`}
+            class={`${panel} transition-colors hover:bg-suave active:bg-fantasma sm:col-start-2 sm:text-right`}
             href={`/proyectos/${siguiente.id}/`}
           >
-            <span class="text-sm text-slate-400">Siguiente</span>
-            <span class="mt-1 block font-semibold text-white">{siguiente.data.titulo}</span>
+            <span class="text-gris">Siguiente</span>
+            <span class="mt-1 block font-titular text-2xl font-bold">{siguiente.data.titulo}</span>
           </a>
         )
       }

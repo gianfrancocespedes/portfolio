@@ -1,0 +1,52 @@
+---
+import { proyectosEnOrden } from "../../lib/proyectos";
+import { esPublico } from "../../lib/repos";
+import Icono from "../Icono.astro";
+
+// Estado real de cada proyecto en el momento de compilar.
+const proyectos = await proyectosEnOrden();
+const estados = await Promise.all(
+  proyectos.map(async ({ data }) => ({
+    titulo: data.tituloCorto ?? data.titulo,
+    publico: (await Promise.all(data.repos.map(({ nombre }) => esPublico(nombre)))).some(Boolean),
+  })),
+);
+---
+
+<ul>
+  {
+    estados.map(({ titulo, publico }, i) => (
+      <li class:list={{ publico }} style={`--turno: ${i}`}>
+        <Icono nombre={publico ? "check" : "candado"} class="h-4 w-4 shrink-0" />
+        {titulo}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  li {
+    --visto: clamp(0, calc(var(--paso) * 9 - var(--turno)), 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem 0.25rem;
+    border: 1.5px dashed var(--color-gris);
+    border-radius: var(--radius-nodo);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .publico {
+    border: 1.5px solid color-mix(in srgb, var(--color-cable) calc(var(--visto) * 100%), var(--color-linea));
+  }
+  .publico :global(svg) {
+    color: var(--color-cable);
+    opacity: calc(0.25 + 0.75 * var(--visto));
+  }
+</style>

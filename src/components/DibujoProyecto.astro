@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { dibujos } from "../lib/dibujos";
+
+interface Props {
+  proyecto: CollectionEntry<"proyectos">;
+  class?: string;
+}
+
+const { proyecto, class: clase } = Astro.props;
+const Dibujo = dibujos[proyecto.id];
+const captura = proyecto.data.capturas[0];
+---
+
+{
+  Dibujo ? (
+    <div class:list={["dibujo", clase]} aria-hidden="true">
+      <Dibujo />
+    </div>
+  ) : (
+    captura && (
+      <div class:list={["min-w-0", clase]}>
+        <Image
+          class="h-auto w-full rounded-nodo border-2 border-tinta"
+          src={captura.imagen}
+          alt={captura.alt}
+          widths={[480, 760, 1120]}
+          sizes="(min-width: 1024px) 660px, 92vw"
+        />
+      </div>
+    )
+  )
+}
+
+<style>
+  .dibujo {
+    container: dibujo / inline-size;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+</style>

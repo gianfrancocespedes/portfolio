@@ -8,10 +8,10 @@ type Props = Pick<CollectionEntry<"proyectos">["data"], "repos" | "demo">;
 const { repos, demo } = Astro.props;
 const publicos = await reposPublicos(repos);
 const clase =
-  "relative z-10 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-cyan-300";
+  "relative z-10 inline-flex items-center gap-1.5 py-0.5 font-bold text-cable transition-colors hover:text-cable-hondo";
 ---
 
-<div class="flex flex-wrap gap-x-4 gap-y-2">
+<div class="flex flex-wrap gap-x-5 gap-y-2">
   {
     demo && (
       <a class={clase} href={demo.url} target="_blank" rel="noopener noreferrer">
@@ -30,7 +30,7 @@ const clase =
   }
   {
     repos.length > 0 && publicos.length === 0 && (
-      <span class="inline-flex items-center gap-1.5 text-sm text-slate-400">
+      <span class="inline-flex items-center gap-1.5 py-0.5 text-gris">
         <Icono nombre="candado" />
         Código privado
       </span>

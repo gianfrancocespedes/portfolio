@@ -53,7 +53,7 @@ window.addEventListener("resize", () => {
 
 /* Fondo del navbar según el scroll */
 
-const NAVBAR_SCROLLED = ["bg-fondo/85", "backdrop-blur-md", "border-b", "border-line/60"];
+const NAVBAR_SCROLLED = ["bg-hoja", "border-tinta"];
 
 let ticking = false;
 
@@ -78,8 +78,8 @@ updateNavbar();
 /* Link activo del navbar según la sección visible. En las páginas de proyecto
    no hay secciones con id, así que se queda el que marca el HTML. */
 
-const ACTIVE_LINK = ["text-accent", "bg-accent/10"];
-const IDLE_LINK = ["text-slate-400"];
+const ACTIVE_LINK = ["text-tinta", "underline"];
+const IDLE_LINK = ["text-gris", "no-underline"];
 
 function paintLink(item: Element | null, isActive: boolean) {
   const anchor = item?.querySelector("a");
@@ -117,40 +117,18 @@ sections.forEach((section) => observer.observe(section));
 const anio = document.getElementById("anio");
 if (anio) anio.textContent = String(new Date().getFullYear());
 
-/* Animaciones de entrada */
+/* Coloca la página en su ancla sin esperar al navegador, que puede hacerlo
+   después de activar el desplazamiento suave y bajaría animado. */
 
-// Si el visitante pidió reducir el movimiento, se muestra todo sin animar.
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Coloca la página en su ancla antes de medir qué se ve y qué no.
 if (location.hash && window.scrollY === 0) {
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
-if (!prefersReducedMotion) {
+/* Desplazamiento suave. Se activa tras cargar: si estuviera desde el principio,
+   al llegar a /#proyectos desde otra página se bajaría animado desde arriba. */
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   window.addEventListener("load", () => document.documentElement.classList.add("scroll-suave"));
-
-  // Solo se oculta lo que queda por debajo de la pantalla. Lo que ya se ve debe
-  // seguir visible: al volver de un proyecto, su tarjeta participa en la
-  // transición y no puede estar transparente.
-  const revealTargets = [...document.querySelectorAll(".reveal")].filter(
-    (el) => el.getBoundingClientRect().top >= window.innerHeight,
-  );
-  revealTargets.forEach((el) => el.classList.add("opacity-0"));
-
-  const revealObserver = new IntersectionObserver(
-    (entries, self) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.remove("opacity-0");
-        entry.target.classList.add("animate-fade-up");
-        self.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
-  );
-
-  revealTargets.forEach((el) => revealObserver.observe(el));
 }
 
 export {};
