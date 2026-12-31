@@ -1,0 +1,10 @@
+# Las copias en pages.dev no deben competir con el dominio en los buscadores.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Llevan un hash en el nombre: si cambia el contenido, cambia la URL.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

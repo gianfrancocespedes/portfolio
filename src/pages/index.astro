@@ -5,14 +5,19 @@ import Perfil from "../components/Perfil.astro";
 import Proyectos from "../components/Proyectos.astro";
 import Stack from "../components/Stack.astro";
 import Base from "../layouts/Base.astro";
+import { datosInicio } from "../lib/datosEstructurados";
+
+const descripcion =
+  "Gianfranco Céspedes, desarrollador Full Stack en Lima, Perú. Backend con Node.js y Go: APIs REST, microservicios y Kafka. Mira sus proyectos y descarga su CV.";
 ---
 
 <Base
   titulo="Gianfranco Céspedes | Desarrollador Full Stack"
-  descripcion="Gianfranco Céspedes, desarrollador Full Stack orientado al backend, especializado en Node.js y Go."
+  descripcion={descripcion}
   descripcionSocial="Desarrollador Full Stack orientado al backend: Node.js, Go, AWS y Kafka."
   seccionActiva="inicio"
   esperarA="contacto"
+  datos={datosInicio(descripcion)}
 >
   <Hero />
   <Proyectos />

@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { Font } from "astro:assets";
 import Footer from "../components/Footer.astro";
 import Navbar from "../components/Navbar.astro";
+import { NOMBRE } from "../lib/datosEstructurados";
 
 interface Props {
   titulo: string;
@@ -16,6 +17,8 @@ interface Props {
   /** Id que debe existir antes del primer pintado, para que la transición
       encuentre las tarjetas al volver de un proyecto. */
   esperarA?: string;
+  /** Objeto de schema.org que describe la página. */
+  datos?: object;
 }
 
 const {
@@ -26,6 +29,7 @@ const {
   seccionActiva,
   indexar = true,
   esperarA,
+  datos,
 } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -44,6 +48,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
         <>
           <link rel="canonical" href={url} />
           <link rel="sitemap" href="/sitemap-index.xml" />
+          <meta name="robots" content="max-image-preview:large" />
         </>
       ) : (
         <meta name="robots" content="noindex" />
@@ -53,7 +58,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcionSocial} />
     <meta property="og:type" content={tipo} />
-    <meta property="og:site_name" content="Gianfranco Céspedes | Desarrollador Full Stack" />
+    <meta property="og:site_name" content={NOMBRE} />
     <meta property="og:url" content={url} />
     <!-- 1200x630 es la proporción 1.91:1 que esperan Open Graph y el
          twitter:card summary_large_image. -->
@@ -70,7 +75,15 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <!-- La variante compacta cubre 16px, donde el logo completo es ilegible. -->
     <link rel="icon" type="image/svg+xml" sizes="16x16" href="/assets/favicon-small.svg" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.svg" />
+    <!-- Google e iOS no admiten iconos en SVG. -->
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+    {
+      datos && (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(datos).replaceAll("<", "\\u003c")} />
+      )
+    }
 
     {esperarA && <link rel="expect" href={`#${esperarA}`} blocking="render" />}
 

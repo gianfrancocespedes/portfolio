@@ -10,6 +10,7 @@ import EnlacesProyecto from "../../components/EnlacesProyecto.astro";
 import EstadoProyecto from "../../components/EstadoProyecto.astro";
 import Icono from "../../components/Icono.astro";
 import Base from "../../layouts/Base.astro";
+import { datosProyecto, NOMBRE } from "../../lib/datosEstructurados";
 import { proyectosEnOrden } from "../../lib/proyectos";
 
 interface Props {
@@ -32,13 +33,17 @@ const { id, data } = proyecto;
 const capturas = tieneDibujo(id) ? data.capturas : data.capturas.slice(1);
 const { Content } = await render(proyecto);
 const panel = "hoja p-6";
+// Google corta los títulos largos: el subtítulo entra solo si cabe.
+const tituloLargo = `${data.titulo} | ${data.subtitulo} | ${NOMBRE}`;
+const titulo = tituloLargo.length <= 70 ? tituloLargo : `${data.titulo} | ${NOMBRE}`;
 ---
 
 <Base
-  titulo={`${data.titulo} | Gianfranco Céspedes`}
+  titulo={titulo}
   descripcion={data.resumen}
   tipo="article"
   seccionActiva="proyectos"
+  datos={datosProyecto({ id, ...data })}
 >
   <div class="contenedor pt-24 pb-24 lg:pt-28">
     <a
