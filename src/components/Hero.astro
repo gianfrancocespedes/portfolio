@@ -2,10 +2,12 @@
 import { CV } from "../data/contacto";
 import Icono from "./Icono.astro";
 import Retrato from "./Retrato.astro";
+import TazaYCuadernos from "./TazaYCuadernos.astro";
 
-// Sale del portátil, pasa por cada etiqueta y se mete en la mesa.
+// Sale del portátil, pasa por cada etiqueta y baja hasta la mesa. En
+// móvil y tableta, donde la mesa queda lejos, termina en una toma de red.
 const CABLE =
-  "M-110 410 H8 C62 410 -6 268 14 190 C40 110 40 84 120 84 S380 60 385 120 S360 175 296 155 S110 160 70 200 S50 262 128 248 S400 210 392 285 S350 345 304 332 S170 325 170 362 S330 372 350 384 S362 415 362 438";
+  "M-110 410 H8 C62 410 -6 268 14 190 C40 110 40 84 120 84 S380 60 385 120 S360 175 296 155 S110 160 70 200 S50 262 128 248 S400 210 392 285 S350 345 304 332 S170 325 170 362 S330 372 350 384 S362 415 362 426";
 
 // Lo que cuelga del cable. Las posiciones son porcentajes de la escena.
 const etiquetas = [
@@ -37,6 +39,10 @@ const etiquetas = [
   <div class="persona">
     <Retrato />
   </div>
+  <span class="mesa" aria-hidden="true"></span>
+  <div class="objetos">
+    <TazaYCuadernos />
+  </div>
   <span class="toma" aria-hidden="true"></span>
 
   <div class="escena">
@@ -64,6 +70,7 @@ const etiquetas = [
         ))
       }
     </ul>
+    <span class="roseta" aria-hidden="true"></span>
   </div>
 </section>
 
@@ -73,8 +80,9 @@ const etiquetas = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     padding: 5rem 1.25rem 0;
-    overflow: clip;
-    border-bottom: 1.75rem solid var(--color-banda);
+    overflow-x: clip;
+    --tablero: 0.875rem;
+    --patas: 1.5rem;
   }
   h1 {
     display: contents;
@@ -102,25 +110,73 @@ const etiquetas = [
     width: min(62vw, 20rem);
     margin-top: 0.75rem;
   }
-  /* La mesa. En escritorio pasa a cerrar la portada entera. */
-  .persona::after {
+  /* La mesa: un tablero de madera sobre dos patas, algo más ancho que el retrato. */
+  .mesa {
+    position: relative;
+    z-index: 2;
+    justify-self: center;
+    width: min(calc(62vw + 3rem), 23rem);
+    height: var(--tablero);
+    margin: -2px 0 var(--patas);
+    border: 2px solid var(--color-tinta);
+    border-radius: 5px;
+    background: var(--color-madera) url("../assets/veta.svg") 0 0 / 28.75rem 100% repeat-x;
+  }
+  .mesa::before,
+  .mesa::after {
     content: "";
     position: absolute;
     top: 100%;
-    left: -100vw;
-    width: 200vw;
-    height: 0.75rem;
-    background: var(--color-banda);
+    left: 9%;
+    width: 0.8rem;
+    height: var(--patas);
+    border: 2px solid var(--color-tinta);
+    border-radius: 0 0 4px 4px;
+    background: var(--color-madera-honda);
+    transform: skewX(-8deg);
+    transform-origin: top;
+  }
+  .mesa::after {
+    right: 9%;
+    left: auto;
+    transform: skewX(8deg);
+  }
+  /* Solo caben en la mesa larga y con aire encima. */
+  .objetos {
+    display: none;
   }
   .datos {
     order: 1;
-    margin-top: 2.25rem;
+    margin-top: 1rem;
   }
   .escena {
     position: relative;
     order: 2;
     height: 21rem;
-    margin: 1rem -1.25rem 0;
+    margin: 1rem -1.25rem 3rem;
+  }
+  /* Donde termina el cable fuera de escritorio. */
+  .roseta {
+    position: absolute;
+    top: 100%;
+    left: 90.5%;
+    width: 2.75rem;
+    height: 2.25rem;
+    border: 2px solid var(--color-tinta);
+    border-radius: 5px;
+    background: var(--color-suave);
+    transform: translateX(-50%);
+  }
+  .roseta::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    width: 1.25rem;
+    height: 0.8rem;
+    border-radius: 0 0 3px 3px;
+    background: var(--color-tinta);
+    transform: translateX(-50%);
   }
 
   svg {
@@ -204,7 +260,7 @@ const etiquetas = [
   @media (min-width: 640px) {
     .portada {
       grid-template-columns: minmax(0, 1fr) 20rem;
-      grid-template-rows: auto auto 1fr auto;
+      grid-template-rows: auto auto 1fr auto auto;
       column-gap: 2rem;
       padding-inline: 2.5rem;
     }
@@ -222,11 +278,17 @@ const etiquetas = [
     }
     .persona {
       grid-area: 2 / 2 / 4 / 3;
+      align-self: end;
       width: 100%;
     }
+    .mesa {
+      grid-area: 4 / 2;
+      width: calc(100% + 2.5rem);
+      margin-inline: -1.25rem;
+    }
     .escena {
-      grid-area: 4 / 1 / 5 / 3;
-      margin: 3rem 0 0;
+      grid-area: 5 / 1 / 6 / 3;
+      margin: 1.5rem 0 3rem;
     }
   }
 
@@ -234,6 +296,9 @@ const etiquetas = [
     .portada {
       --alto: clamp(38rem, 100svh, 58rem);
       --ancho: min(calc(var(--alto) * 0.53), 40vw, 31rem);
+      --tablero: 1.125rem;
+      --patas: clamp(1.25rem, calc(var(--alto) * 0.035), 2.25rem);
+      --suelo: calc(var(--tablero) + var(--patas));
       grid-template-columns: minmax(0, 1fr) var(--ancho) minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       column-gap: 2rem;
@@ -242,18 +307,26 @@ const etiquetas = [
       margin-inline: auto;
       padding: 4.5rem 2.5rem 0;
       overflow: visible;
-      border: 0;
     }
-    /* La mesa va de lado a lado aunque el contenido tenga un ancho máximo. */
-    .portada::after {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      right: calc(50% - 50vw);
-      bottom: 0;
-      left: calc(50% - 50vw);
-      height: 1.75rem;
-      background: var(--color-banda);
+    /* Empieza antes del retrato y llega al margen derecho. */
+    .mesa {
+      grid-area: 2 / 2 / 3 / 4;
+      align-self: end;
+      justify-self: stretch;
+      width: auto;
+      margin: 0 0 var(--patas) calc(var(--ancho) * -0.06 - 1.5rem);
+    }
+    .mesa::before,
+    .mesa::after {
+      left: 5%;
+      width: 1rem;
+    }
+    .mesa::after {
+      right: 5%;
+      left: auto;
+    }
+    .roseta {
+      display: none;
     }
     .nombre {
       grid-area: 1 / 1 / 2 / 4;
@@ -274,7 +347,7 @@ const etiquetas = [
       grid-area: 1 / 2 / 3 / 3;
       align-self: end;
       width: 112%;
-      margin: 0 -6% calc(1.75rem - 2px);
+      margin: 0 -6% calc(var(--suelo) - 2px);
     }
     /* Misma caja que .escena, para quedar a la altura del cable. */
     .toma {
@@ -285,7 +358,7 @@ const etiquetas = [
       display: block;
       height: 100%;
       max-height: 26rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: var(--suelo);
       pointer-events: none;
     }
     .toma::before {
@@ -299,15 +372,38 @@ const etiquetas = [
       border-width: 2px 0 2px 5px;
       background: var(--color-cable);
     }
-    .persona::after {
-      display: none;
-    }
     .escena {
       grid-area: 2 / 3;
       align-self: end;
       height: 100%;
       max-height: 26rem;
-      margin: 0 0 1.75rem;
+      margin: 0 0 var(--suelo);
+    }
+  }
+
+  /* De margen a margen, simétrica respecto al retrato. En ventanas más bajas
+     pegaría con los datos, así que se queda corta por la izquierda. */
+  @media (min-width: 1024px) and (min-height: 48rem) {
+    .mesa {
+      grid-column: 1 / 4;
+      margin-left: 0;
+    }
+  }
+  /* Junto al brazo izquierdo, apoyados en el tablero y sin rozar los datos. */
+  @media (min-width: 1024px) and (min-height: 50rem) {
+    .objetos {
+      display: block;
+      grid-area: 2 / 1;
+      align-self: end;
+      justify-self: end;
+      width: calc(var(--ancho) * 0.34);
+      margin: 0 calc(var(--ancho) * 0.06 - 1.25rem) calc(var(--suelo) - 1px) 0;
+    }
+  }
+  @media (min-width: 1280px) and (min-height: 50rem) {
+    .objetos {
+      width: calc(var(--ancho) * 0.47);
+      margin-right: calc(var(--ancho) * 0.06 - 0.5rem);
     }
   }
 </style>

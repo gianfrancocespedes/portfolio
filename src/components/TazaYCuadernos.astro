@@ -1,0 +1,81 @@
+---
+// Lo que hay sobre la mesa de la portada. La base del dibujo es el tablero.
+---
+
+<svg viewBox="0 0 190 120" aria-hidden="true">
+  <g class="azul">
+    <path class="tapa" d="M12 97H124V119H12Q3 119 3 108T12 97Z"></path>
+    <path class="hojas" d="M124 102H15Q10 102 10 108T15 114H124"></path>
+    <path class="canto" d="M22 108H118"></path>
+  </g>
+  <g class="amarillo" transform="rotate(-1.5 66 97)">
+    <path class="tapa" d="M20 78H110Q118 78 118 87.500T110 97H20Z"></path>
+    <path class="hojas" d="M20 82.500H107Q111.500 82.500 111.500 87.500T107 92.500H20"></path>
+    <path class="canto" d="M26 87.500H84"></path>
+    <path class="goma" d="M94 78V97"></path>
+  </g>
+  <path class="asa" d="M174 77H178Q186 77 186 88T176 100H172"></path>
+  <path class="taza" d="M137 67H175V104Q175 119 162 119H150Q137 119 137 104Z"></path>
+  <path class="franja" d="M137 84H175V94H137Z"></path>
+  <path class="vapor" pathLength="100" d="M149 58C143 51 155 46 149 38S153 27 149 22"></path>
+  <path class="vapor" pathLength="100" d="M163 58C157 52 169 47 163 40S167 31 163 27"></path>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  path {
+    fill: none;
+    stroke: var(--color-tinta);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .azul .tapa {
+    fill: oklch(47% 0.09 255);
+  }
+  .amarillo .tapa {
+    fill: var(--color-cinta);
+  }
+  .hojas,
+  .taza {
+    fill: var(--color-hoja);
+  }
+  .canto {
+    stroke: var(--color-linea);
+    stroke-width: 1.5px;
+  }
+  .goma {
+    stroke-width: 3px;
+  }
+  .franja {
+    fill: var(--color-cable);
+  }
+  .asa {
+    stroke-width: 3px;
+  }
+  .vapor {
+    stroke: var(--color-linea);
+    stroke-dasharray: 100;
+  }
+
+  /* El vapor sube una vez, cuando el retrato ya está dibujado. */
+  @media (prefers-reduced-motion: no-preference) {
+    .vapor {
+      animation: subir 1.4s 4.6s ease-out both;
+    }
+    .vapor + .vapor {
+      animation-delay: 4.9s;
+    }
+  }
+  @keyframes subir {
+    from {
+      opacity: 0;
+      stroke-dashoffset: 100;
+    }
+  }
+</style>

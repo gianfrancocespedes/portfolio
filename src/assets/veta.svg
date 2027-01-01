@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="14" viewBox="0 0 460 14" preserveAspectRatio="none">
+  <!-- Vetas de la mesa de la portada. Se repite en horizontal: nada cruza los bordes. -->
+  <path fill="#d9a878" d="M0 0H460V2H0Z"/>
+  <g fill="none" stroke="#99632f" stroke-width="1.1" stroke-linecap="round">
+    <path d="M14 5.500C48 4.500 70 6.500 112 5.500"/>
+    <path d="M134 4.800H176"/>
+    <path d="M206 6C222 6 226 3.800 240 3.800S258 6 276 6"/>
+    <path d="M206 9C222 9 226 11.200 240 11.200S258 9 276 9"/>
+    <path d="M300 5C336 6 362 4.500 404 5.500"/>
+    <path d="M424 8H448"/>
+    <path d="M40 10C76 11 104 9.500 168 10.500"/>
+    <path d="M312 10.500C340 9.500 356 11 396 10"/>
+  </g>
+  <ellipse cx="240" cy="7.500" rx="6" ry="1.700" fill="#99632f"/>
+</svg>

@@ -14,6 +14,9 @@
   --color-sobre-cable: oklch(99.2% 0.003 268);
   /* La cinta adhesiva y el almacenamiento. */
   --color-cinta: oklch(86% 0.13 90);
+  /* La mesa de la portada. Las vetas, en src/assets/veta.svg. */
+  --color-madera: oklch(69% 0.095 62);
+  --color-madera-honda: oklch(60% 0.095 58);
   /* No cambian dentro de .oscura. */
   --color-banda: oklch(25% 0.08 272);
   --color-tinta-fija: oklch(25% 0.08 272);
