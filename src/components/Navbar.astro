@@ -1,5 +1,4 @@
 ---
-import { CV } from "../data/contacto";
 import Icono from "./Icono.astro";
 import Logo from "./Logo.astro";
 
@@ -14,7 +13,6 @@ const secciones = [
   { id: "proyectos", nombre: "Proyectos" },
   { id: "perfil", nombre: "Perfil" },
   { id: "stack", nombre: "Stack" },
-  { id: "contacto", nombre: "Contacto" },
 ];
 ---
 
@@ -40,12 +38,9 @@ const secciones = [
     >
       {
         secciones.map(({ id, nombre }) => (
-          <li class:list={["navbar__link", { active: id === activa }]} data-ref={id}>
+          <li class:list={["navbar__link group", { active: id === activa }]} data-ref={id}>
             <a
-              class:list={[
-                "rounded-md px-3 py-2 font-bold decoration-cable decoration-2 underline-offset-8 transition-colors hover:text-tinta",
-                id === activa ? "text-tinta underline" : "text-gris no-underline",
-              ]}
+              class="rounded-md px-3 py-2 font-bold text-gris decoration-cable decoration-2 underline-offset-8 transition-colors group-[.active]:text-tinta group-[.active]:underline hover:text-tinta"
               href={`/#${id}`}
             >
               {nombre}
@@ -53,16 +48,12 @@ const secciones = [
           </li>
         ))
       }
-      <li class="mt-4 lg:mt-0 lg:ml-4">
+      <li class:list={["navbar__link group mt-2 lg:mt-0 lg:ml-4", { active: activa === "contacto" }]} data-ref="contacto">
         <a
-          class="boton min-h-11! px-4! text-base"
-          href={CV.href}
-          download={CV.archivo}
-          target="_blank"
-          rel="noopener noreferrer"
+          class="boton min-h-11! px-4! decoration-cable decoration-2 underline-offset-[6px] group-[.active]:underline"
+          href="/#contacto"
         >
-          <Icono nombre="descarga" />
-          CV
+          Contacto
         </a>
       </li>
     </ul>

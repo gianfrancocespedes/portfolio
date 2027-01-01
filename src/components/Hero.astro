@@ -1,6 +1,4 @@
 ---
-import { CV } from "../data/contacto";
-import Icono from "./Icono.astro";
 import Retrato from "./Retrato.astro";
 import TazaYCuadernos from "./TazaYCuadernos.astro";
 
@@ -27,10 +25,7 @@ const etiquetas = [
   <div class="datos">
     <p class="font-mano text-xl leading-snug sm:text-2xl">Desarrollador Full Stack orientado al backend</p>
     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-      <a class="boton boton-cable" href={CV.href} download={CV.archivo} target="_blank" rel="noopener noreferrer">
-        <Icono nombre="descarga" />
-        Descargar CV
-      </a>
+      <a class="boton boton-cable" href="/#proyectos">Ver proyectos</a>
       <a class="enlace py-2" href="/#contacto">Escríbeme</a>
     </div>
     <p class="mt-5 text-gris">Lima, Perú. Inglés avanzado.</p>

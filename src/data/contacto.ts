@@ -1,8 +1,3 @@
-export const CV = {
-  href: "/assets/CV_Gianfranco_Cespedes.pdf",
-  archivo: "Gianfranco Cespedes - CV.pdf",
-};
-
 export const GITHUB = "https://github.com/gianfrancocespedes";
 
 export const CORREO = "gianmcf2@gmail.com";

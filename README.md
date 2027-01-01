@@ -48,7 +48,7 @@ y unos pocos scripts pequeños.
 
 ```
 .
-├── public/assets/        CV, favicons y vista previa social
+├── public/assets/        Favicons y vista previa social
 └── src/
     ├── assets/           Retrato, logos de tecnologías y capturas
     ├── components/       Secciones y piezas de la interfaz
@@ -104,7 +104,7 @@ anterior. Tras cambiar la visibilidad de un repo hay que volver a desplegar.
 
 | Sección | Contenido |
 |---|---|
-| **Inicio** | Nombre, retrato, descarga del CV y especialidades |
+| **Inicio** | Nombre, retrato y especialidades |
 | **Proyectos** | Desarrollo propio, con una página de detalle por proyecto |
 | **Perfil** | Trayectoria, formación e idiomas |
 | **Stack** | Tecnologías por categoría: lenguajes, backend, frontend, cloud, bases de datos |

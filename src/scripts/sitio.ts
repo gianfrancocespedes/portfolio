@@ -78,34 +78,23 @@ updateNavbar();
 /* Link activo del navbar según la sección visible. En las páginas de proyecto
    no hay secciones con id, así que se queda el que marca el HTML. */
 
-const ACTIVE_LINK = ["text-tinta", "underline"];
-const IDLE_LINK = ["text-gris", "no-underline"];
-
-function paintLink(item: Element | null, isActive: boolean) {
-  const anchor = item?.querySelector("a");
-  if (!anchor) return;
-  ACTIVE_LINK.forEach((cls) => anchor.classList.toggle(cls, isActive));
-  IDLE_LINK.forEach((cls) => anchor.classList.toggle(cls, !isActive));
-}
-
 function setActiveLink(sectionId: string) {
-  const current = links.querySelector(".active");
-  const next = links.querySelector(`[data-ref="${CSS.escape(sectionId)}"]`);
-  if (!next || current === next) return;
-
-  current?.classList.remove("active");
-  paintLink(current, false);
-  next.classList.add("active");
-  paintLink(next, true);
+  links.querySelector(".active")?.classList.remove("active");
+  links.querySelector(`[data-ref="${CSS.escape(sectionId)}"]`)?.classList.add("active");
 }
 
 // rootMargin recorta la franja de detección a una banda central, de modo que
-// la sección activa sea la que realmente domina la pantalla.
+// la sección activa sea la que realmente domina la pantalla. En la frontera
+// entre dos hay que recordar ambas: al salir una, la otra no vuelve a avisar.
+const visibles = new Set<Element>();
 const observer = new IntersectionObserver(
   (entries) => {
-    entries
-      .filter((entry) => entry.isIntersecting)
-      .forEach((entry) => setActiveLink(entry.target.id));
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) visibles.add(target);
+      else visibles.delete(target);
+    });
+    const actual = [...sections].filter((section) => visibles.has(section)).pop();
+    if (actual) setActiveLink(actual.id);
   },
   { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
 );
