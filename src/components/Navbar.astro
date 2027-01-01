@@ -23,7 +23,7 @@ const secciones = [
     </a>
 
     <button
-      class="navbar__menu relative z-50 -mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-tinta transition-colors hover:bg-suave lg:hidden"
+      class="navbar__menu relative z-50 -mr-2 flex h-11 w-11 items-center justify-center rounded-full text-tinta transition-colors hover:bg-suave lg:hidden"
       type="button"
       aria-label="Abrir menú de navegación"
       aria-expanded="false"
@@ -78,14 +78,14 @@ const secciones = [
     position: absolute;
     z-index: -1;
     inset: 0 var(--margen);
-    border-radius: 14px;
+    border-radius: 2rem;
     background: var(--color-hoja);
     box-shadow: var(--shadow-captura);
     opacity: 0;
     visibility: hidden;
     scale: 1.03 1;
     transition: 0.25s ease-out;
-    transition-property: opacity, visibility, translate, scale;
+    transition-property: opacity, visibility, translate, scale, background-color, box-shadow;
   }
   .flotante .contenedor::before {
     opacity: 1;
@@ -93,15 +93,54 @@ const secciones = [
     translate: 0 0.5rem;
     scale: 1;
   }
+  /* Vidrio: deja pasar los colores de la página, desenfocados, y la luz le marca
+     el canto. Sobre una banda azul se vuelve oscuro (.sobre-oscuro, de sitio.ts). */
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .contenedor::before {
+      --cuerpo: 52%;
+      --brillo: 0.3;
+      --canto: 0.9;
+      background: linear-gradient(oklch(100% 0 0 / var(--brillo)), transparent 60%)
+        color-mix(in oklab, var(--color-hoja) var(--cuerpo), transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(1.8);
+      backdrop-filter: blur(18px) saturate(1.8);
+      box-shadow:
+        inset 0 1px 0 oklch(100% 0 0 / var(--canto)),
+        inset 0 0 0 1px oklch(100% 0 0 / calc(var(--canto) * 0.4)),
+        var(--shadow-captura);
+    }
+    .sobre-oscuro .contenedor::before {
+      --cuerpo: 62%;
+      --brillo: 0.08;
+      --canto: 0.32;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .contenedor::before {
+      background: var(--color-hoja);
+    }
+  }
+  /* Entre páginas el navegador anima una imagen del menú, sin desenfoque. */
+  :global(:active-view-transition) .contenedor::before {
+    background: var(--color-hoja);
+    transition: none;
+  }
   .contenedor > a,
   .contenedor > button {
     transition:
       translate 0.25s ease-out,
+      color 0.25s,
       background-color 0.15s;
   }
   .flotante .contenedor > a,
   .flotante .contenedor > button {
     translate: 0 0.5rem;
+  }
+  @media (max-width: 639px) {
+    /* La barra llega casi al logo: lo separa de la curva. */
+    .flotante .contenedor > a {
+      translate: 0.3rem 0.5rem;
+    }
   }
   @media (min-width: 640px) {
     /* Hasta 88rem; en ventanas más estrechas deja 0.75rem a cada lado. */
@@ -110,11 +149,26 @@ const secciones = [
     }
   }
   @media (min-width: 1024px) {
+    /* Detrás del vidrio puede pasar cualquier color: el gris no se leería. */
+    .flotante {
+      --color-gris: var(--color-tinta);
+    }
     .contenedor > ul {
       transition: translate 0.25s ease-out;
     }
     .flotante .contenedor > ul {
       translate: 0 0.5rem;
+    }
+    /* Dentro de la barra el botón sigue su curva. */
+    .boton {
+      transition:
+        border-radius 0.25s ease-out,
+        background-color 0.15s,
+        color 0.15s,
+        border-color 0.15s;
+    }
+    .flotante .boton {
+      border-radius: 1.5rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {

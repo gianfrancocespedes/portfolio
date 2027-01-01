@@ -54,12 +54,24 @@ window.addEventListener("resize", () => {
 /* Arriba del todo el navbar va suelto; al bajar, flota en su barra. Con el pie a
    la vista, el fondo que asoma en el rebote del scroll pasa a ser el del pie. */
 
+const barra = navbar.querySelector<HTMLElement>(".contenedor")!;
+const bandas = document.querySelectorAll<HTMLElement>(".oscura");
+const CENTRO_BARRA = 40; // 0.5rem de margen y la mitad de sus 4rem
+
 let ticking = false;
 let pieVisible = false;
+
+/** Si la barra está sobre una zona azul tan ancha como ella. */
+const sobreOscuro = () =>
+  [...bandas].some((banda) => {
+    const { top, bottom, width } = banda.getBoundingClientRect();
+    return top <= CENTRO_BARRA && bottom > CENTRO_BARRA && width > barra.offsetWidth * 0.8;
+  });
 
 function updateScroll() {
   const scrolled = window.scrollY > NAVBAR_SCROLL_OFFSET;
   navbar.classList.toggle("flotante", scrolled);
+  navbar.classList.toggle("sobre-oscuro", scrolled && sobreOscuro());
   document.documentElement.classList.toggle("final", scrolled && pieVisible);
   ticking = false;
 }

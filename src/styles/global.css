@@ -82,7 +82,8 @@
 
 @layer components {
   /* Banda de tinta: los mismos componentes, con los colores invertidos. */
-  .oscura {
+  .oscura,
+  .sobre-oscuro {
     --color-hoja: oklch(25% 0.08 272);
     --color-suave: oklch(34% 0.085 272);
     --color-fantasma: oklch(30% 0.085 272);
@@ -93,6 +94,8 @@
     --color-cable-hondo: oklch(82% 0.11 34);
     --color-sobre-cable: oklch(25% 0.08 272);
     color: var(--color-tinta);
+  }
+  .oscura {
     background: var(--color-banda);
   }
 
@@ -303,7 +306,10 @@
   }
 }
 
-.navbar {
+/* Flotando solo lleva nombre mientras dura la transición: tenerlo aísla al menú
+   de lo que hay detrás, y su vidrio no podría desenfocarlo. */
+.navbar:not(.flotante),
+:active-view-transition .navbar {
   view-transition-name: navbar;
 }
 
