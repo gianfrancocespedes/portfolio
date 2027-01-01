@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+type Captura = CollectionEntry<"proyectos">["data"]["capturas"][number];
+
+interface Props {
+  web?: Captura;
+  movil?: Captura;
+}
+
+const { web, movil } = Astro.props;
+---
+
+{
+  web && (
+    <div class:list={["vitrina", { pareja: movil }]}>
+      <Image
+        class="captura"
+        src={web.imagen}
+        alt={web.alt}
+        widths={[480, 800, 1200, 1800]}
+        sizes={movil ? "(min-width: 1408px) 1168px, 84vw" : "(min-width: 1024px) 928px, 90vw"}
+        quality={88}
+      />
+      {movil && (
+        <Image
+          class="captura captura-movil"
+          src={movil.imagen}
+          alt={movil.alt}
+          widths={[240, 400, 600]}
+          sizes="(min-width: 1408px) 292px, (min-width: 640px) 21vw, 30vw"
+          quality={88}
+        />
+      )}
+    </div>
+  )
+}
+
+<style>
+  .vitrina {
+    position: relative;
+    max-width: 58rem;
+    margin: 3.5rem auto 0;
+  }
+  /* El teléfono asoma por la esquina de la web. */
+  .pareja {
+    max-width: none;
+    padding: 0 10% 7% 0;
+  }
+  .pareja .captura-movil {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 27%;
+  }
+  @media (min-width: 640px) {
+    .pareja {
+      padding: 0 12% 4% 0;
+    }
+    .pareja .captura-movil {
+      width: 22%;
+    }
+  }
+</style>

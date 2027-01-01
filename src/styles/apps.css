@@ -1,0 +1,80 @@
+/* Colores reales de Pendify y Pallana, para los dibujos y las demostraciones
+   que imitan sus pantallas. La tipografía es la del portafolio. */
+
+.app-pendify {
+  --app-fondo: #faf6ef;
+  --app-superficie: #fffdf8;
+  --app-quieta: #fcf9f3;
+  --app-borde: #dce8e4;
+  --app-control: #57906a;
+  --app-texto: #1c6149;
+  --app-meta: #596f67;
+  --app-marca: #0f3a31;
+  --app-acento: #0a6e4c;
+  --app-hecho: linear-gradient(#16b981, #0a6e4c);
+  --app-hoy: #d9a300;
+  --app-hoy-texto: #7d5d00;
+  --app-aviso: #8e4900;
+  --app-aviso-fondo: #fdf0df;
+  color: var(--app-texto);
+  background: var(--app-fondo);
+}
+.app-pendify.app-oscura {
+  --app-fondo: #0c1714;
+  --app-superficie: #13211d;
+  --app-quieta: #0f1c18;
+  --app-borde: #22352f;
+  --app-control: #62776f;
+  --app-texto: #ecf2ef;
+  --app-meta: #8a9b94;
+  --app-marca: #ecf2ef;
+  --app-acento: #35c795;
+  --app-hecho: linear-gradient(#5ed5a9, #35c795);
+  --app-hoy: #35c795;
+  --app-hoy-texto: #35c795;
+}
+
+.app-pallana {
+  --app-fondo: #ffffff;
+  --app-arena: #e7dfd1;
+  --app-borde: #d5cdbf;
+  --app-control: #8e8b86;
+  --app-texto: #2c2c2b;
+  --app-meta: #5e5b56;
+  --app-marca: #0b3a66;
+  --app-boton: linear-gradient(#0b3a66, #022444 50%, #061b33);
+  --app-sobre-boton: #e7dfd1;
+  --app-oro: linear-gradient(#ebc261, #d8a32f 50%, #c48f22);
+  --app-elegida: #f5e9cf;
+  color: var(--app-texto);
+  background: var(--app-fondo);
+}
+
+/* Casilla de Pendify. La tarea hecha lleva .hecha en la fila. */
+.app-casilla {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid var(--app-control);
+  border-radius: 4px;
+  background: var(--app-superficie);
+}
+.app-casilla::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.28rem;
+  margin-top: -0.12rem;
+  border: solid var(--app-superficie);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+  opacity: 0;
+}
+.hecha .app-casilla {
+  border-color: transparent;
+  background: var(--app-hecho) border-box;
+}
+.hecha .app-casilla::after {
+  opacity: 1;
+}

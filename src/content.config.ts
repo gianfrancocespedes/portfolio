@@ -34,10 +34,14 @@ const proyectos = defineCollection({
               }),
             ),
             enlace: z.string().optional(),
+            // La conexión llega solo al primer nodo del nivel siguiente.
+            soloPrimero: z.boolean().default(false),
           }),
         )
         .default([]),
-      capturas: z.array(z.object({ imagen: image(), alt: z.string() })).default([]),
+      // Las verticales son de móvil. La primera horizontal y la primera vertical
+      // van juntas arriba; el resto, en la galería del final.
+      capturas: z.array(z.object({ imagen: image(), alt: z.string(), pie: z.string().optional() })).default([]),
     }),
 });
 

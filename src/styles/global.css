@@ -22,6 +22,8 @@
   --text-base--line-height: 1.6;
   --text-seccion: clamp(3.25rem, 9vw, 7.5rem);
   --text-seccion--line-height: 1.05;
+  --shadow-captura:
+    0 0 0 1px oklch(25% 0.08 272 / 0.08), 0 1px 2px oklch(25% 0.08 272 / 0.08), 0 6px 14px -4px oklch(25% 0.08 272 / 0.16);
   --radius-panel: 12px;
   --radius-nodo: 6px;
 }
@@ -187,6 +189,19 @@
     clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
     transform: rotate(5deg);
     pointer-events: none;
+  }
+
+  /* Captura de pantalla: sin contorno, con un filo casi invisible y una sombra
+     corta teñida de tinta. */
+  .captura {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: clamp(8px, 1.1vw, 14px);
+    box-shadow: var(--shadow-captura);
+  }
+  .captura-movil {
+    border-radius: 9.5% / 4.4%;
   }
 
   /* Pieza de un sistema. El tipo se distingue por el borde y no solo por color. */

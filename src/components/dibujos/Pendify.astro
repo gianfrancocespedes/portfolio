@@ -1,118 +1,350 @@
 ---
-const dias = [
-  { nombre: "Lunes", tareas: [["Comprar café", true], ["Pagar la luz", true], ["Correr 5 km", true], ["Lavar la ropa", true], ["Preparar reunión", true]] },
-  { nombre: "Martes", tareas: [["Revisar informe", true], ["Reservar mesa", true], ["Comprar pan", true], ["Llamar al banco", true]] },
-  { nombre: "Miércoles", tareas: [["Enviar informe", true], ["Llamar a Ana", false, "mueve"], ["Leer un rato", false], ["Ordenar fotos", false]] },
-  { nombre: "Jueves", tareas: [["Dentista", false], ["", false, "hueco"], ["Regar plantas", false], ["Hacer compra", false], ["Pagar alquiler", false]] },
-  { nombre: "Viernes", tareas: [["Cine", false], ["Hacer maleta", false], ["Cargar cámara", false]] },
-] as const;
+import "../../styles/apps.css";
+import LogoPendify from "../apps/LogoPendify.astro";
+
+// La vista semanal de la app. Una tarea atrasada pasa del miércoles a hoy.
+interface Tarea {
+  texto: string;
+  hora?: string;
+  hecha?: boolean;
+  atrasada?: boolean;
+  estrella?: boolean;
+  mueve?: boolean;
+}
+
+const dias: { nombre: string; numero: number; mes: string; hoy?: boolean; tareas: Tarea[] }[] = [
+  {
+    nombre: "Lun",
+    numero: 28,
+    mes: "dic",
+    tareas: [
+      { texto: "Reunión de equipo", hora: "09:00", hecha: true },
+      { texto: "Enviar presupuesto", hecha: true },
+      { texto: "Comprar pan", hecha: true },
+    ],
+  },
+  {
+    nombre: "Mar",
+    numero: 29,
+    mes: "dic",
+    tareas: [
+      { texto: "Preparar el informe", hecha: true },
+      { texto: "Dentista", hora: "16:30", hecha: true },
+      { texto: "Pagar la luz", atrasada: true },
+    ],
+  },
+  {
+    nombre: "Mié",
+    numero: 30,
+    mes: "dic",
+    tareas: [
+      { texto: "Llamar a mamá", hecha: true },
+      { texto: "Regar las plantas", hecha: true },
+      { texto: "Ordenar las facturas", atrasada: true, mueve: true },
+    ],
+  },
+  {
+    nombre: "Jue",
+    numero: 31,
+    mes: "dic",
+    hoy: true,
+    tareas: [
+      { texto: "Entregar el informe", hora: "10:00", estrella: true },
+      { texto: "Cena con Lucía", hora: "20:30" },
+    ],
+  },
+  {
+    nombre: "Vie",
+    numero: 1,
+    mes: "ene",
+    tareas: [{ texto: "Comida en casa de los abuelos" }, { texto: "Pasear por el parque" }],
+  },
+];
 ---
 
-<div class="semana">
-  {
-    dias.map(({ nombre, tareas }) => (
-      <div class="dia">
-        <p>{nombre}</p>
-        <ul>
-          {tareas.map(([texto, hecha, papel]) => (
-            <li class:list={[papel, { hecha }]}>{texto}</li>
-          ))}
-        </ul>
-      </div>
-    ))
-  }
+<div class="app app-pendify">
+  <div class="cabecera">
+    <LogoPendify class="logo" />
+    <b>Pendify</b>
+    <span class="vista">Semanal</span>
+    <span class="progreso">8 de 17<i></i></span>
+  </div>
+  <div class="semana">
+    {
+      dias.map(({ nombre, numero, mes, hoy, tareas }) => (
+        <div class:list={["dia", { hoy }]}>
+          <p>
+            <span class="nombre">{nombre}</span>
+            {hoy && (
+              <span class="atrasadas">
+                <span>2 atrasadas</span>
+                <span>1 atrasada</span>
+              </span>
+            )}
+            <span class="fecha">
+              <span class="numero">{numero}</span> <span class="mes">{mes}</span>
+            </span>
+          </p>
+          <ul>
+            {tareas.map(({ texto, hora, hecha, atrasada, estrella, mueve }) => (
+              <li class:list={{ hecha, atrasada, mueve }}>
+                <span class="app-casilla" />
+                <span class="texto">
+                  <span class="titulo">{texto}</span>
+                  {hora && <span class="hora">{hora}</span>}
+                </span>
+                {estrella && (
+                  <svg class="estrella" viewBox="0 0 20 20">
+                    <path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.8l-5.1 2.8L6 11.8l-4.3-4 5.8-.7z" />
+                  </svg>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p class="nueva">Nueva tarea</p>
+        </div>
+      ))
+    }
+  </div>
 </div>
 
 <style>
-  .semana {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+  .app {
+    display: flex;
+    flex-direction: column;
     align-self: stretch;
     width: 100%;
+    border-radius: 10px;
+    box-shadow: var(--shadow-captura);
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+  .cabecera {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--app-borde);
+    border-radius: 10px 10px 0 0;
+    background: var(--app-superficie);
+  }
+  .cabecera :global(.logo) {
+    width: 1.35rem;
+    color: var(--app-marca);
+  }
+  .cabecera b {
+    font-size: 1.0625rem;
+    color: var(--app-marca);
+  }
+  .vista {
+    margin-left: 0.6rem;
+    font-weight: 600;
+  }
+  .vista::after {
+    content: "";
+    display: inline-block;
+    width: 0.35rem;
+    height: 0.35rem;
+    margin: 0 0 0.15rem 0.4rem;
+    border: solid var(--app-meta);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .progreso {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    color: var(--app-meta);
+    white-space: nowrap;
+  }
+  .progreso i {
+    width: 3.5rem;
+    height: 0.35rem;
+    border-radius: 9px;
+    background: linear-gradient(90deg, var(--app-acento) 47%, var(--app-borde) 47%);
+  }
+
+  .semana {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
   }
   .dia {
-    min-width: 0;
-    border-left: 1.5px solid var(--color-linea);
-  }
-  .dia p {
-    padding: 0 0.7rem 0.4rem;
-    font-weight: 700;
-  }
-  li {
     display: flex;
-    align-items: baseline;
-    gap: 0.45rem;
-    height: 3.1em;
-    padding: 0.35rem 0.5rem 0 0.7rem;
-    font-size: 0.9375rem;
-    line-height: 1.25;
-    color: var(--color-tinta);
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--app-borde);
+    border-radius: 7px;
+    background: var(--app-superficie);
   }
-  li::before {
-    content: "";
-    flex: none;
-    width: 0.75rem;
-    height: 0.75rem;
-    border: 1.5px solid var(--color-gris);
-    border-radius: 3px;
+  .hoy {
+    box-shadow: 0 -2px 0 var(--app-hoy);
   }
-  .hecha {
-    color: var(--color-gris);
-    text-decoration: line-through;
+  .dia > p:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.5rem 0.4rem 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--app-borde);
   }
-  .hecha::before {
-    border-color: var(--color-cable);
-    background: var(--color-cable);
+  .fecha {
+    width: 100%;
   }
-  .hueco {
-    visibility: hidden;
+  .nombre {
+    line-height: 1.15rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
   }
-  /* La tarea pasa al día siguiente: una columna exacta, más el borde. */
-  .mueve {
+  .numero {
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+  .mes {
+    font-size: 0.75rem;
+    color: var(--app-meta);
+  }
+  .hoy .nombre,
+  .hoy .numero {
+    color: var(--app-hoy-texto);
+  }
+  .atrasadas {
+    display: grid;
+    margin-left: auto;
+    padding: 0 0.3rem;
+    border-radius: 4px;
+    font-size: 0.6875rem;
+    line-height: 1.15rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--app-aviso);
+    background: var(--app-aviso-fondo);
+  }
+  .atrasadas span {
+    grid-area: 1 / 1;
+    opacity: clamp(0, calc(9 - 10 * var(--paso)), 1);
+  }
+  .atrasadas span + span {
+    opacity: clamp(0, calc(10 * var(--paso) - 9), 1);
+  }
+
+  /* Filas de alto fijo: la tarea que se mueve cae justo en su hueco. */
+  li {
     position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    height: 3.9rem;
+    padding: 0.5rem 0.35rem 0 0.5rem;
+  }
+  .texto {
+    flex: 1;
+    min-width: 0;
+  }
+  .titulo,
+  .hora {
+    display: block;
+  }
+  .hora {
+    margin-top: 0.1rem;
+    font-size: 0.75rem;
+    color: var(--app-meta);
+  }
+  .hecha .titulo {
+    text-decoration: line-through;
+    color: var(--app-meta);
+  }
+  .atrasada .app-casilla {
+    border-color: #b8650f;
+    background: var(--app-aviso-fondo);
+  }
+  .estrella {
+    flex: none;
+    width: 0.85rem;
+    fill: var(--app-acento);
+  }
+  .nueva {
+    margin-top: auto;
+    padding: 0.4rem 0.5rem 0.55rem;
+    font-size: 0.75rem;
+    color: var(--app-meta);
+  }
+  .nueva::before {
+    content: "+ ";
+  }
+
+  /* La tarea se levanta, cruza a la columna de hoy y se posa. */
+  .mueve {
+    --vuelo: calc(4 * var(--paso) * (1 - var(--paso)));
     z-index: 1;
-    border-radius: var(--radius-nodo);
-    background: var(--color-cable);
-    color: var(--color-sobre-cable);
-    font-weight: 700;
-    transform: translateX(calc(var(--paso) * (100% + 1.5px)));
+    border-radius: 7px;
+    background: var(--app-superficie);
+    box-shadow:
+      0 0 0 1px rgb(14 154 107 / calc(var(--vuelo) * 0.8)),
+      0 8px 16px -4px rgb(15 58 49 / calc(var(--vuelo) * 0.35));
+    transform: translate(calc(var(--paso) * (100% + 6px)), calc(var(--vuelo) * -8px)) rotate(calc(var(--vuelo) * 1.5deg));
   }
-  .mueve::before {
-    border-color: var(--color-suave);
+  .mueve .app-casilla {
+    border-color: color-mix(in srgb, var(--app-control) calc(var(--paso) * 100%), #b8650f);
+    background: color-mix(in srgb, var(--app-superficie) calc(var(--paso) * 100%), var(--app-aviso-fondo));
   }
-  @container dibujo (min-width: 640px) {
-    .dia p {
-      padding-bottom: 1.1rem;
-      font-size: 1.25rem;
+
+  @container dibujo (min-width: 600px) {
+    .app {
+      font-size: 0.875rem;
     }
     li {
-      height: 5.2em;
-      padding-top: 0.6rem;
-      font-size: 1.0625rem;
+      height: 5.1rem;
+      padding-top: 0.75rem;
+    }
+    .numero {
+      font-size: 1.625rem;
     }
   }
-  @container dibujo (max-width: 560px) {
-    li:nth-child(n + 5) {
+  @container dibujo (max-width: 599.98px) {
+    .semana {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dia:nth-child(-n + 2) {
+      display: none;
+    }
+  }
+  @container dibujo (max-width: 400px) {
+    li {
+      height: 4.9rem;
+    }
+    .estrella {
+      display: none;
+    }
+  }
+  @container dibujo (max-width: 360px) {
+    .vista,
+    .progreso i,
+    .atrasadas {
       display: none;
     }
     .semana {
-      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 4px;
     }
-    .dia:first-child,
-    .dia:last-child {
-      display: none;
-    }
-    .dia p,
-    li {
-      padding-left: 0.45rem;
-      padding-right: 0.2rem;
-    }
-    .dia p {
-      font-size: 0.9375rem;
+    .mueve {
+      transform: translate(calc(var(--paso) * (100% + 5px)), calc(var(--vuelo) * -8px)) rotate(calc(var(--vuelo) * 1.5deg));
     }
     li {
       gap: 0.3rem;
-      font-size: 0.875rem;
+      padding-inline: 0.35rem 0.2rem;
+    }
+  }
+  /* En los móviles más estrechos bastan ayer y hoy. */
+  @container dibujo (max-width: 260px) {
+    .semana {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dia:last-child {
+      display: none;
     }
   }
 </style>

@@ -1,95 +1,164 @@
-<div class="pallana">
-  <p class="direccion">https://www.ejemplo.com/recetas/2026/ceviche-facil-en-diez-minutos?utm_source=compartir&amp;id=8841</p>
-  <div class="fila">
-    <span class="logo">E</span>
-    <span class="texto">
-      <span class="titulo">Ceviche fácil</span>
-      <span class="sitio">ejemplo.com</span>
-    </span>
-    <span class="etiqueta">Recetas</span>
+---
+import "../../styles/apps.css";
+import EtiquetaPallana from "../apps/EtiquetaPallana.astro";
+import LogoPallana from "../apps/LogoPallana.astro";
+
+// La lista de la app. Entra un enlace y el servidor completa título y etiqueta.
+const enlaces = [
+  { letra: "T", sitio: "tiktok.com", titulo: "Ají de gallina en 20 minutos", etiqueta: "Recetas" },
+  { letra: "Y", sitio: "Rick Astley", titulo: "Never Gonna Give You Up", etiqueta: "Música" },
+] as const;
+---
+
+<div class="app app-pallana">
+  <div class="barra">
+    <LogoPallana class="logo" />
+    <span class="buscador">Buscar enlaces</span>
+    <span class="anadir"><span>Añadir enlace</span></span>
   </div>
+  <p class="fecha">Hoy</p>
+  <div class="fila nueva">
+    <span class="letra">E</span>
+    <span class="direccion">https://es.wikipedia.org/wiki/Lago_Titicaca?utm_source=compartir</span>
+    <span class="datos"><span class="sitio">es.wikipedia.org</span> <b>Lago Titicaca</b></span>
+    <span class="chip"><EtiquetaPallana nombre="Viajes" /></span>
+  </div>
+  <p class="fecha">Ayer</p>
+  {
+    enlaces.map(({ letra, sitio, titulo, etiqueta }) => (
+      <div class="fila">
+        <span class="letra">{letra}</span>
+        <span class="datos">
+          <span class="sitio">{sitio}</span> <b>{titulo}</b>
+        </span>
+        <span class="chip">
+          <EtiquetaPallana nombre={etiqueta} />
+        </span>
+      </div>
+    ))
+  }
 </div>
 
 <style>
-  .pallana {
+  .app {
     width: 100%;
+    padding: 0.75rem 0.75rem 0.85rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow-captura);
+    font-size: 0.875rem;
+    line-height: 1.3;
   }
-  .direccion {
-    font-size: 0.9375rem;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-    color: var(--color-gris);
-    opacity: calc(1 - 0.2 * var(--paso));
+  .barra {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .barra :global(.logo) {
+    flex: none;
+    height: 1.6rem;
+  }
+  .buscador {
+    flex: 1;
+    min-width: 0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 99px;
+    color: var(--app-meta);
+    background: var(--app-arena);
+  }
+  .anadir {
+    flex: none;
+    padding: 0.45rem 0.85rem;
+    border-radius: 99px;
+    font-weight: 600;
+    color: var(--app-sobre-boton);
+    background: var(--app-boton);
+  }
+  .anadir::before {
+    content: "+ ";
+  }
+  .fecha {
+    margin: 0.75rem 0 0.2rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--app-meta);
   }
   .fila {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    margin-top: 0.9rem;
-    padding: 0.55rem 0.7rem;
-    border-radius: var(--radius-nodo);
-    background: var(--color-suave);
+    gap: 0.55rem;
+    height: 2.1rem;
+    padding: 0 0.35rem;
+    border-radius: 8px;
   }
-  .logo {
+  .letra {
     display: grid;
     place-items: center;
     flex: none;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    font-weight: 800;
-    color: var(--color-hoja);
-    background: var(--color-gris);
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--app-arena);
   }
-  .texto {
-    position: relative;
+  .datos {
     flex: 1;
     min-width: 0;
-    line-height: 1.25;
-  }
-  .titulo,
-  .sitio {
-    display: block;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    opacity: var(--paso);
-  }
-  .titulo {
-    font-weight: 700;
   }
   .sitio {
-    font-size: 0.875rem;
-    color: var(--color-gris);
+    margin-right: 0.2rem;
+    color: var(--app-meta);
   }
-  /* Mientras llega el título se ve su hueco. */
-  .texto::before,
-  .texto::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    height: 0.6rem;
-    border-radius: 3px;
-    background: var(--color-linea);
-    opacity: calc(1 - var(--paso));
-  }
-  .texto::before {
-    top: 0.3rem;
-    width: 85%;
-  }
-  .texto::after {
-    bottom: 0.25rem;
-    width: 45%;
-  }
-  .etiqueta {
+  .chip {
     flex: none;
-    padding: 0.15rem 0.5rem 0.05rem;
-    border-radius: 4px;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--color-tinta-fija);
-    background: var(--color-cinta);
-    transform: scale(calc(0.6 + 0.4 * var(--paso)));
-    opacity: var(--paso);
+  }
+
+  /* Primero la dirección tal cual; después, sus datos. */
+  .nueva {
+    --llega: clamp(0, calc(var(--paso) * 2 - 1), 1);
+    position: relative;
+    background: color-mix(in srgb, var(--app-elegida) calc((1 - var(--llega)) * 60% + 40%), var(--app-fondo));
+  }
+  .direccion {
+    position: absolute;
+    left: 2.2rem;
+    right: 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--app-meta);
+    opacity: clamp(0, calc(1 - var(--paso) * 2), 1);
+  }
+  .nueva .datos,
+  .nueva .letra,
+  .nueva .chip {
+    opacity: var(--llega);
+  }
+  .nueva .datos {
+    transform: translateY(calc((1 - var(--llega)) * 4px));
+  }
+  .nueva .chip {
+    transform: scale(calc(0.7 + 0.3 * var(--llega)));
+    transform-origin: right;
+  }
+
+  @container dibujo (max-width: 400px) {
+    .anadir span {
+      display: none;
+    }
+    .anadir::before {
+      content: "+";
+    }
+    .fila:not(.nueva) .sitio {
+      display: none;
+    }
+  }
+  @container dibujo (max-width: 300px) {
+    .sitio {
+      display: none;
+    }
   }
 </style>

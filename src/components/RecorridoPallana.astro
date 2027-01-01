@@ -1,0 +1,380 @@
+---
+import "../styles/apps.css";
+import EtiquetaPallana from "./apps/EtiquetaPallana.astro";
+import LogoPallana from "./apps/LogoPallana.astro";
+
+// Demostración de cómo entra un enlace en Pallana, con sus pantallas. El HTML ya
+// muestra el resultado; scripts/recorridoPallana.ts lo reproduce por pasos.
+const guardados = [
+  { letra: "T", sitio: "tiktok.com", titulo: "Ají de gallina en 20 minutos", etiqueta: "Recetas" },
+  { letra: "Y", sitio: "Rick Astley", titulo: "Never Gonna Give You Up", etiqueta: "Música" },
+] as const;
+const sitio = "es.wikipedia.org";
+const titulo = "Lago Titicaca";
+const direccion = `https://${sitio}/wiki/Lago_Titicaca`;
+---
+
+<figure class="recorrido hoja mt-14 p-5 max-[359px]:p-3 sm:p-8" data-pallana data-paso="3">
+  <div class="mapa">
+    <div class="columna">
+      <p class="rotulo">Compartir</p>
+      <div class="pantalla telefono app-pallana" data-pantalla="compartir">
+        <p class="cancelar">Cancelar</p>
+        <svg class="banda" aria-hidden="true">
+          <pattern id="pallay" width="24" height="8" patternUnits="userSpaceOnUse">
+            <path fill="#0b3a66" d="M0 8v-2h4v-2h4v-2h8v2h4v2h4v2z"></path>
+            <path fill="#d8a32f" d="M0 0h8v2h-4v2h-4zM16 0h8v4h-4v-2h-4z"></path>
+          </pattern>
+          <rect width="100%" height="8" fill="url(#pallay)"></rect>
+        </svg>
+        <div class="compartir">
+          <p class="fila">
+            <span class="letra">E</span>
+            <span class="datos compartida">{direccion}</span>
+          </p>
+          <p class="campo">Etiquetas</p>
+          <p class="opciones">
+            <EtiquetaPallana nombre="Música" opcion />
+            <EtiquetaPallana nombre="Viajes" opcion elegida />
+            <EtiquetaPallana nombre="Recetas" opcion />
+          </p>
+          <button class="guardar" type="button" data-guardar disabled>Guardar enlace</button>
+        </div>
+      </div>
+    </div>
+
+    <span class="tramo" aria-hidden="true"></span>
+
+    {
+      (["telefono", "web"] as const).map((lugar) => (
+        <>
+          <div class="columna">
+            <p class="rotulo">{lugar === "telefono" ? "En el teléfono" : "En la web"}</p>
+            <div class:list={["pantalla app-pallana", { telefono: lugar === "telefono" }]} data-pantalla={lugar}>
+              <div class="lista">
+                <p class="barra">
+                  {lugar === "web" && <LogoPallana class="logo" />}
+                  <span class="buscador">Buscar enlaces</span>
+                  {lugar === "web" && <span class="anadir"><span>Añadir enlace</span></span>}
+                </p>
+                <p class="dia">Hoy</p>
+                <div class="hueco">
+                  <p class="fila nueva">
+                    <span class="letra">E</span>
+                    <span class="datos direccion">{direccion}</span>
+                    <span class="datos completo">
+                      <span class="sitio">{sitio}</span> <b>{titulo}</b>
+                    </span>
+                    {lugar === "telefono" ? (
+                      <svg class="pendiente" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M6 15.5h8.3a3.2 3.2 0 0 0 .5-6.3A4.9 4.9 0 0 0 5.4 8a3.8 3.8 0 0 0 .6 7.5zM10 13.5v-4M8.3 11L10 9.3l1.7 1.7" />
+                      </svg>
+                    ) : (
+                      <EtiquetaPallana nombre="Viajes" />
+                    )}
+                  </p>
+                </div>
+                <p class="dia">Ayer</p>
+                {guardados.map((enlace) => (
+                  <p class="fila">
+                    <span class="letra">{enlace.letra}</span>
+                    <span class="datos">
+                      <span class="sitio">{enlace.sitio}</span> <b>{enlace.titulo}</b>
+                    </span>
+                    {lugar === "web" && <EtiquetaPallana nombre={enlace.etiqueta} />}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+          {lugar === "telefono" && <span class="tramo" aria-hidden="true" />}
+        </>
+      ))
+    }
+  </div>
+
+  <figcaption class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+    <button class="boton invisible" type="button" data-repetir disabled>Empezar de nuevo</button>
+    <p class="min-h-[3.2em] flex-1 basis-64 sm:min-h-0" data-mensaje>
+      El enlace se guarda primero en el teléfono. Después llega a la web, ya con su título.
+    </p>
+  </figcaption>
+</figure>
+
+<script>
+  import "../scripts/recorridoPallana";
+</script>
+
+<style>
+  .mapa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .columna {
+    width: 100%;
+    max-width: 17rem;
+    min-width: 0;
+  }
+  .columna:last-child {
+    max-width: 26rem;
+  }
+  .rotulo {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .pantalla {
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: var(--shadow-captura);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    outline: 3px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color 0.25s;
+  }
+  .pantalla:global(.activo) {
+    outline-color: var(--color-cinta);
+  }
+  .telefono {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.6rem;
+  }
+
+  .cancelar {
+    padding: 0.9rem 1.1rem 0.6rem;
+    font-weight: 600;
+    color: var(--app-marca);
+  }
+  .banda {
+    display: block;
+    width: 100%;
+    height: 8px;
+  }
+  .compartir {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0.8rem 0.9rem 1rem;
+  }
+  .compartir .fila {
+    padding-inline: 0;
+  }
+  .campo {
+    margin: 0.5rem 0 0.45rem;
+    font-weight: 600;
+  }
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .guardar {
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: auto;
+    border-radius: 99px;
+    font-weight: 600;
+    color: var(--app-sobre-boton);
+    background: var(--app-boton);
+  }
+  .guardar:enabled:hover {
+    filter: brightness(1.25);
+  }
+  .guardar:enabled:active {
+    transform: translateY(1px);
+  }
+  .guardar:disabled {
+    cursor: default;
+  }
+
+  .lista {
+    padding: 0.9rem 0.8rem 1rem;
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .barra :global(.logo) {
+    flex: none;
+    height: 1.6rem;
+  }
+  .buscador {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.45rem 0.9rem;
+    border-radius: 99px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--app-meta);
+    background: var(--app-arena);
+  }
+  .anadir {
+    flex: none;
+    padding: 0.45rem 0.85rem;
+    border-radius: 99px;
+    font-weight: 600;
+    color: var(--app-sobre-boton);
+    background: var(--app-boton);
+  }
+  .anadir::before {
+    content: "+ ";
+  }
+  .dia {
+    margin: 0.75rem 0 0.2rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--app-meta);
+  }
+  .fila {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.2rem;
+    padding: 0 0.35rem;
+    border-radius: 8px;
+  }
+  .letra {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--app-arena);
+  }
+  .datos {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sitio {
+    margin-right: 0.15rem;
+    color: var(--app-meta);
+  }
+  .telefono .lista .sitio {
+    display: none;
+  }
+
+  @media (max-width: 479px) {
+    .lista .sitio,
+    .anadir span {
+      display: none;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .lista .sitio {
+      display: none;
+    }
+  }
+
+  /* El hueco ya está reservado: nada se mueve al llegar la fila. */
+  .hueco {
+    height: 2.2rem;
+    border-radius: 8px;
+    background: repeating-linear-gradient(90deg, var(--app-borde) 0 5px, transparent 5px 10px) center / calc(100% - 1rem) 1px no-repeat;
+  }
+  .nueva {
+    background: color-mix(in srgb, var(--app-elegida) 60%, var(--app-fondo));
+    transition:
+      opacity 0.3s,
+      transform 0.3s;
+  }
+  .direccion {
+    display: none;
+    color: var(--app-meta);
+  }
+  .pendiente {
+    flex: none;
+    width: 1.15rem;
+    fill: none;
+    stroke: var(--app-marca);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    visibility: hidden;
+  }
+
+  /* Pasos: 0 por compartir, 1 guardado en el teléfono, 2 enviándose, 3 completo. */
+  [data-paso="0"] .nueva,
+  [data-paso="1"] [data-pantalla="web"] .nueva,
+  [data-paso="2"] [data-pantalla="web"] .nueva {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  [data-paso="1"] .direccion,
+  [data-paso="2"] .direccion {
+    display: block;
+  }
+  [data-paso="1"] .completo,
+  [data-paso="2"] .completo {
+    display: none;
+  }
+  [data-paso="1"] .pendiente,
+  [data-paso="2"] .pendiente {
+    visibility: visible;
+  }
+
+  .tramo {
+    position: relative;
+    flex: none;
+    width: 2px;
+    height: 2rem;
+    margin: 0.35rem 0 0.5rem;
+    background: var(--color-linea);
+  }
+  .tramo::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border: solid var(--color-linea);
+    border-width: 0 2px 2px 0;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  @media (min-width: 1024px) {
+    .mapa {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .columna {
+      display: flex;
+      flex-direction: column;
+      flex: none;
+      width: clamp(13rem, 21vw, 16rem);
+    }
+    .columna:last-child {
+      flex: 1;
+      width: auto;
+      max-width: none;
+    }
+    .pantalla {
+      flex: 1;
+    }
+    .tramo {
+      align-self: center;
+      width: clamp(1.5rem, 4vw, 4rem);
+      height: 2px;
+      margin: 1.8rem 0.6rem 0;
+    }
+    .tramo::after {
+      top: 50%;
+      right: 0;
+      bottom: auto;
+      left: auto;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+  }
+</style>

@@ -8,6 +8,7 @@ function iniciar(raiz: HTMLElement) {
   const buscar = <T extends HTMLElement>(selector: string) => raiz.querySelector<T>(selector)!;
   const nodo = (nombre: string) => buscar(`[data-nodo="${nombre}"]`);
   const enTelefono = [...buscar('[data-lista="telefono"]').children];
+  const casillasTelefono = enTelefono.map((el) => el.querySelector("button")!);
   const enWeb = [...buscar('[data-lista="web"]').children];
   const casillas = [...buscar("[data-cola]").children];
   const guardado = buscar("[data-guardado]");
@@ -18,7 +19,8 @@ function iniciar(raiz: HTMLElement) {
   const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
   const total = enTelefono.length;
 
-  let marcadas = 0;
+  // Qué tarea lleva cada cambio, por orden: el cambio 1 es orden[0].
+  let orden: number[] = [];
   let recibidas = 0;
   let hayRed = true;
   let enviando = false;
@@ -28,9 +30,14 @@ function iniciar(raiz: HTMLElement) {
   const cambios = (n: number) => (n === 1 ? "1 cambio" : `${n} cambios`);
 
   function pintar() {
+    const marcadas = orden.length;
     const pendientes = marcadas - recibidas;
-    enTelefono.forEach((el, i) => el.classList.toggle("hecha", i < marcadas));
-    enWeb.forEach((el, i) => el.classList.toggle("hecha", i < recibidas));
+    const enviadas = orden.slice(0, recibidas);
+    enTelefono.forEach((el, i) => el.classList.toggle("hecha", orden.includes(i)));
+    casillasTelefono.forEach((el, i) => el.setAttribute("aria-pressed", String(orden.includes(i))));
+    enWeb.forEach((el, i) => el.classList.toggle("hecha", enviadas.includes(i)));
+    buscar('[data-cuenta="telefono"]').textContent = `${marcadas} de ${total}`;
+    buscar('[data-cuenta="web"]').textContent = `${recibidas} de ${total}`;
     casillas.forEach((el, i) => el.classList.toggle("espera", cola.includes(i + 1)));
     guardado.textContent = recibidas ? `Último cambio: ${recibidas}` : "Guarda el cambio";
     raiz.dataset.red = hayRed ? "si" : "no";
@@ -100,14 +107,17 @@ function iniciar(raiz: HTMLElement) {
     enviando = false;
   }
 
-  async function marcar() {
-    if (marcadas === total) {
+  /** Sin una tarea concreta, marca la primera pendiente. */
+  async function marcar(tarea = enTelefono.findIndex((_, i) => !orden.includes(i))) {
+    if (orden.length === total) {
       if (recibidas < total) return;
-      marcadas = recibidas = 0;
+      orden = [];
+      recibidas = 0;
       pintar();
       return;
     }
-    const numero = ++marcadas;
+    if (orden.includes(tarea)) return;
+    const numero = orden.push(tarea);
     pintar();
     await mover(numero, "telefono", "cola");
     cola.push(numero);
@@ -127,7 +137,17 @@ function iniciar(raiz: HTMLElement) {
     };
   }
 
-  marcarBoton.addEventListener("click", alTocar(marcar));
+  marcarBoton.addEventListener("click", alTocar(() => marcar()));
+  casillasTelefono.forEach((boton, i) => {
+    boton.disabled = false;
+    // Una tarea hecha no se desmarca: la demostración solo avanza.
+    boton.addEventListener(
+      "click",
+      alTocar(() => {
+        if (!orden.includes(i)) marcar(i);
+      }),
+    );
+  });
   conexionBoton.addEventListener(
     "click",
     alTocar(() => {

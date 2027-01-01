@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+---
+
+<svg class={Astro.props.class} viewBox="0 0 60 50" aria-hidden="true">
+  {
+    [30, 44, 24, 50, 36, 18, 28].map((alto, i) => (
+      <rect x={i * 9} width="6" height={alto} rx="3" fill={i === 3 ? "#16b981" : "currentColor"} />
+    ))
+  }
+</svg>

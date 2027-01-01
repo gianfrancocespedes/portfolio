@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+type Captura = CollectionEntry<"proyectos">["data"]["capturas"][number];
+
+interface Props {
+  web: Captura[];
+  movil: Captura[];
+}
+
+const { web, movil } = Astro.props;
+---
+
+{
+  web.length + movil.length > 0 && (
+    <section class="mt-20 lg:mt-28" aria-labelledby="pantallas">
+      <h2 id="pantallas" class="font-titular text-4xl leading-tight font-bold">
+        Más pantallas
+      </h2>
+
+      {web.length > 0 && (
+        <div class:list={["mt-8 grid gap-x-10 gap-y-12", { "md:grid-cols-2": web.length > 1 }]}>
+          {web.map(({ imagen, alt, pie }) => (
+            <figure class="min-w-0">
+              <Image
+                class="captura"
+                src={imagen}
+                alt={alt}
+                widths={[480, 800, 1200, 1600]}
+                sizes="(min-width: 1408px) 644px, (min-width: 768px) 45vw, 90vw"
+                quality={88}
+              />
+              {pie && <figcaption class="mt-5 text-gris">{pie}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {movil.length > 0 && (
+        <div class="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 md:grid-cols-4">
+          {movil.map(({ imagen, alt, pie }) => (
+            <figure class="mx-auto w-full max-w-64 min-w-0">
+              <Image
+                class="captura captura-movil"
+                src={imagen}
+                alt={alt}
+                widths={[240, 400, 600]}
+                sizes="(min-width: 768px) 256px, 42vw"
+                quality={88}
+              />
+              {pie && <figcaption class="mt-5 text-gris">{pie}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
