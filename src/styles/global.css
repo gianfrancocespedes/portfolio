@@ -43,8 +43,14 @@
   body {
     overflow-x: clip;
   }
+  /* Este fondo solo se ve al pasarse del borde, en el rebote de macOS e iOS. Abajo
+     sigue el azul del pie: la clase la pone sitio.ts. El papel de la página lo
+     lleva <main>, porque un color en <body> taparía este. */
   html {
     background: var(--color-hoja);
+  }
+  html.final {
+    background: var(--color-banda);
   }
   /* La clase la pone sitio.ts tras cargar. */
   html.scroll-suave {

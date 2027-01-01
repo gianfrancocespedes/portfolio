@@ -16,7 +16,7 @@ const secciones = [
 ];
 ---
 
-<nav class="navbar fixed inset-x-0 top-0 z-50 border-b-2 border-transparent transition-colors duration-300" aria-label="Principal">
+<nav class="navbar fixed inset-x-0 top-0 z-50" aria-label="Principal">
   <div class="contenedor flex h-16 items-center justify-between">
     <a href="/#inicio" class="-my-3 py-3 text-tinta" aria-label="GC, inicio">
       <Logo class="h-[1.1rem]" />
@@ -59,3 +59,70 @@ const secciones = [
     </ul>
   </div>
 </nav>
+
+<style>
+  /* Arriba del todo el menú va suelto sobre el papel. Al bajar flota en una barra
+     algo más ancha que la mesa de la portada, con la sombra de las capturas. La
+     barra es una capa aparte y lo que baja son sus piezas, no el <nav>: con un
+     transform encima, el panel móvil (fixed) dejaría de ocupar la pantalla. */
+  .navbar {
+    --margen: 0.5rem;
+    pointer-events: none;
+  }
+  .contenedor {
+    position: relative;
+    pointer-events: auto;
+  }
+  .contenedor::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 var(--margen);
+    border-radius: 14px;
+    background: var(--color-hoja);
+    box-shadow: var(--shadow-captura);
+    opacity: 0;
+    visibility: hidden;
+    scale: 1.03 1;
+    transition: 0.25s ease-out;
+    transition-property: opacity, visibility, translate, scale;
+  }
+  .flotante .contenedor::before {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0.5rem;
+    scale: 1;
+  }
+  .contenedor > a,
+  .contenedor > button {
+    transition:
+      translate 0.25s ease-out,
+      background-color 0.15s;
+  }
+  .flotante .contenedor > a,
+  .flotante .contenedor > button {
+    translate: 0 0.5rem;
+  }
+  @media (min-width: 640px) {
+    /* Hasta 88rem; en ventanas más estrechas deja 0.75rem a cada lado. */
+    .navbar {
+      --margen: clamp(0rem, 0.75rem - (100vw - 88rem) / 2, 0.75rem);
+    }
+  }
+  @media (min-width: 1024px) {
+    .contenedor > ul {
+      transition: translate 0.25s ease-out;
+    }
+    .flotante .contenedor > ul {
+      translate: 0 0.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contenedor::before,
+    .contenedor > a,
+    .contenedor > button,
+    .contenedor > ul {
+      transition: none;
+    }
+  }
+</style>

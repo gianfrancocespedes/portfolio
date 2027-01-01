@@ -51,15 +51,16 @@ window.addEventListener("resize", () => {
   setMenu(false);
 });
 
-/* Fondo del navbar según el scroll */
-
-const NAVBAR_SCROLLED = ["bg-hoja", "border-tinta"];
+/* Arriba del todo el navbar va suelto; al bajar, flota en su barra. Con el pie a
+   la vista, el fondo que asoma en el rebote del scroll pasa a ser el del pie. */
 
 let ticking = false;
+let pieVisible = false;
 
-function updateNavbar() {
+function updateScroll() {
   const scrolled = window.scrollY > NAVBAR_SCROLL_OFFSET;
-  NAVBAR_SCROLLED.forEach((cls) => navbar.classList.toggle(cls, scrolled));
+  navbar.classList.toggle("flotante", scrolled);
+  document.documentElement.classList.toggle("final", scrolled && pieVisible);
   ticking = false;
 }
 
@@ -68,12 +69,17 @@ window.addEventListener(
   () => {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(updateNavbar);
+    requestAnimationFrame(updateScroll);
   },
   { passive: true },
 );
 
-updateNavbar();
+updateScroll();
+
+new IntersectionObserver(([pie]) => {
+  pieVisible = pie.isIntersecting;
+  updateScroll();
+}).observe(document.querySelector("footer")!);
 
 /* Link activo del navbar según la sección visible. En las páginas de proyecto
    no hay secciones con id, así que se queda el que marca el HTML. */
