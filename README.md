@@ -112,7 +112,7 @@ anterior. Tras cambiar la visibilidad de un repo hay que volver a desplegar.
 
 ## 📬 Contacto
 
-[![Email](https://img.shields.io/badge/Email-gianmcf2@gmail.com-d62d20?style=flat-square&logo=gmail&logoColor=white)](mailto:gianmcf2@gmail.com) [![WhatsApp](https://img.shields.io/badge/WhatsApp-@gianmcf2-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://wa.me/gianmcf2) [![LinkedIn](https://img.shields.io/badge/LinkedIn-gianfrancocespedes-0e76a8?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gianfrancocespedes) [![GitHub](https://img.shields.io/badge/GitHub-gianfrancocespedes-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/gianfrancocespedes)
+[![Email](https://img.shields.io/badge/Email-gianmcf2@gmail.com-d62d20?style=flat-square&logo=gmail&logoColor=white)](mailto:gianmcf2@gmail.com) [![WhatsApp](https://img.shields.io/badge/WhatsApp-@gianmcf1-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://wa.me/gianmcf1) [![LinkedIn](https://img.shields.io/badge/LinkedIn-gianfrancocespedes-0e76a8?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gianfrancocespedes) [![GitHub](https://img.shields.io/badge/GitHub-gianfrancocespedes-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/gianfrancocespedes)
 
 ---
 
