@@ -291,6 +291,10 @@ const etiquetas = [
     .portada {
       --alto: clamp(38rem, 100svh, 58rem);
       --ancho: min(calc(var(--alto) * 0.53), 40vw, 31rem);
+      --letra: min(calc((100vw - 5rem) / 4.5), 18.4rem, calc(var(--alto) * 0.4));
+      /* El retrato se apoya en la mesa: en ventanas bajas la cabeza sube. El nombre
+         sube con ella, a costa del aire de arriba, para que no lo tape de más. */
+      --aire: clamp(1.75rem, calc(var(--alto) * 0.311 - var(--letra) * 0.737), 4.5rem);
       --tablero: 1.125rem;
       --patas: clamp(1.25rem, calc(var(--alto) * 0.035), 2.25rem);
       --suelo: calc(var(--tablero) + var(--patas));
@@ -300,7 +304,7 @@ const etiquetas = [
       height: var(--alto);
       max-width: 88rem;
       margin-inline: auto;
-      padding: 4.5rem 2.5rem 0;
+      padding: var(--aire) 2.5rem 0;
       overflow: visible;
     }
     /* Empieza antes del retrato y llega al margen derecho. */
@@ -326,7 +330,7 @@ const etiquetas = [
     .nombre {
       grid-area: 1 / 1 / 2 / 4;
       justify-self: start;
-      font-size: min(calc((100vw - 5rem) / 4.5), 18.4rem, calc(var(--alto) * 0.4));
+      font-size: var(--letra);
       line-height: 1.14;
     }
     .apellido {
