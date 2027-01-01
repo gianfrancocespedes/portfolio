@@ -73,11 +73,11 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- La variante compacta cubre 16px, donde el logo completo es ilegible. -->
-    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/assets/favicon-small.svg" />
-    <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg" />
+    <!-- El "?v" obliga al navegador a soltar el icono anterior, que guarda durante semanas. -->
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg?v=4" />
     <!-- Google e iOS no admiten iconos en SVG. -->
-    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=3" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" />
 
     {
       datos && (
