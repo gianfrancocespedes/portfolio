@@ -112,11 +112,36 @@ sections.forEach((section) => observer.observe(section));
 const anio = document.getElementById("anio");
 if (anio) anio.textContent = String(new Date().getFullYear());
 
-/* Coloca la página en su ancla sin esperar al navegador, que puede hacerlo
-   después de activar el desplazamiento suave y bajaría animado. */
+/* Los enlaces a secciones no dejan su ancla en la URL ni en el historial. El href
+   se conserva: sirve sin JavaScript, en otra pestaña y desde otras páginas. */
 
-if (location.hash && window.scrollY === 0) {
-  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="/#"]');
+  if (!link || link.pathname !== location.pathname) return;
+  const section = document.getElementById(link.hash.slice(1));
+  if (!section) return;
+
+  event.preventDefault();
+  // El navegador movería el foco a la sección; sin ancla hay que hacerlo a mano.
+  section.tabIndex = -1;
+  section.addEventListener("blur", () => section.removeAttribute("tabindex"), { once: true });
+  section.focus({ preventScroll: true });
+  section.scrollIntoView();
+});
+
+/* Al llegar con ancla, coloca la página sin esperar al navegador, que puede
+   hacerlo después de activar el desplazamiento suave y bajaría animado. El ancla
+   se borra tras cargar: hasta entonces el navegador la usa para no perder el sitio. */
+
+const destino = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+if (destino && window.scrollY === 0) destino.scrollIntoView();
+if (destino?.matches("main section")) {
+  window.addEventListener("load", () => {
+    history.replaceState(history.state, "", location.pathname + location.search);
+  });
 }
 
 /* Desplazamiento suave. Se activa tras cargar: si estuviera desde el principio,

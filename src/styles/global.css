@@ -60,6 +60,10 @@
   section {
     scroll-margin-top: 64px;
   }
+  /* Recibe el foco solo como punto de partida del teclado (sitio.ts). */
+  section:focus-visible {
+    outline: none;
+  }
   h1,
   h2,
   h3 {
