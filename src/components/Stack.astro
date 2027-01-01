@@ -12,12 +12,14 @@ import LogoTech from "./LogoTech.astro";
         stack.map(({ nombre, tecnologias, tambien }) => (
           <div>
             <h3 class="font-mano text-2xl">{nombre}</h3>
-            <ul class="mt-6 grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-x-3 gap-y-8">
+            {/* Cada nombre va centrado bajo su logo. El margen acerca la primera columna
+                al título, que va a la izquierda. */}
+            <ul class="mt-6 -ml-3 grid grid-cols-[repeat(auto-fill,6.5rem)] justify-between gap-x-1 gap-y-8">
               {tecnologias.map((tecnologia) => (
                 <LogoTech {...tecnologia} />
               ))}
             </ul>
-            {tambien && <p class="mt-6 max-w-[52ch] text-gris">También {tambien}.</p>}
+            {tambien && <p class="mt-6 max-w-[52ch] text-pretty text-gris">También {tambien}.</p>}
           </div>
         ))
       }

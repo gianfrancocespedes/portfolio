@@ -29,14 +29,17 @@ export const stack: Categoria[] = [
     tecnologias: [
       { nombre: "Node.js", logo: "nodejs.svg" },
       { nombre: "NestJS", logo: "nestjs.svg" },
+      { nombre: "Spring Boot", logo: "springboot.svg" },
       { nombre: "Apache Kafka", logo: "kafka.svg" },
     ],
-    tambien: "Express, Fastify, APIs REST, microservicios y arquitecturas orientadas a eventos",
+    tambien:
+      "Express, Fastify, APIs REST, GraphQL, SOAP/XML, OpenAPI, JWT/OAuth, OWASP Top\u00a010, microservicios y arquitecturas orientadas a eventos",
   },
   {
-    nombre: "Frontend",
+    nombre: "Frontend y móvil",
     tecnologias: [
       { nombre: "React", logo: "react.svg" },
+      { nombre: "React Native", logo: "react.svg" },
       { nombre: "Vue", logo: "vue.svg" },
       { nombre: "Astro", logo: "astro.svg" },
       { nombre: "HTML", logo: "html5.svg" },
@@ -50,19 +53,23 @@ export const stack: Categoria[] = [
       { nombre: "Cloudflare", logo: "cloudflare.svg" },
       { nombre: "Railway", logo: "railway.svg" },
       { nombre: "Docker", logo: "docker.svg" },
+      { nombre: "Kubernetes", logo: "kubernetes.svg" },
       { nombre: "Git", logo: "git.svg" },
       { nombre: "GitHub", logo: "github.svg" },
     ],
-    tambien: "Lambda, API Gateway, S3, R2 y pruebas automatizadas",
+    tambien:
+      "EC2, S3, RDS, Lambda, API Gateway y CloudWatch en AWS, R2 en Cloudflare y pruebas con JUnit, Vitest y Postman",
   },
   {
     nombre: "Bases de datos",
     tecnologias: [
       { nombre: "PostgreSQL", logo: "postgresql.svg" },
+      { nombre: "Oracle", logo: "oracle.svg" },
       { nombre: "MongoDB", logo: "mongodb.svg" },
       { nombre: "MySQL", logo: "mysql.svg" },
       { nombre: "Informix", logo: "informix.svg" },
     ],
+    tambien: "PL/SQL",
   },
   {
     nombre: "Herramientas",

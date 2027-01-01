@@ -13,7 +13,7 @@ if (!imagen) throw new Error(`No existe el logo src/assets/tech/${logo}`);
 const clase = "h-14 w-14 object-contain";
 ---
 
-<li class="flex flex-col items-start gap-2">
+<li class="flex flex-col items-center gap-2 text-center">
   {/* El nombre va debajo, así que la imagen no necesita texto alternativo. */}
   {
     imagen.format === "svg" ? (
