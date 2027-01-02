@@ -16,6 +16,9 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: "Antonio",
       cssVariable: "--fuente-antonio",
+      // La letra de reserva es mucho más ancha y el nombre de la portada se vería
+      // encoger: es mejor que los titulares esperen a la suya.
+      display: "block",
       weights: ["700"],
       styles: ["normal"],
       subsets: ["latin"],
