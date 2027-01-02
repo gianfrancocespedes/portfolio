@@ -104,18 +104,23 @@ const precarga = { prefetch: [{ where: { href_matches: destinos }, eagerness: "m
       )
     }
 
-    <!-- Durante la transición, Chrome no deja pulsar la página: el clic llega a
-         <html> y se perdería. Se corta la animación y se pasa a lo que hay debajo. -->
+    <!-- Dos casos en los que el navegador perdería un clic:
+         1. Si el cursor se mueve un poco al pulsar, lo toma por arrastrar el enlace.
+         2. Durante la transición, Chrome no deja pulsar la página y el clic llega a
+            <html>: se corta la animación y se pasa a lo que hay debajo. -->
     <script is:inline>
-      addEventListener("pagereveal", ({ viewTransition }) => {
-        if (!viewTransition) return;
-        addEventListener("click", async (event) => {
-          if (event.target !== document.documentElement) return;
-          if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          viewTransition.skipTransition();
-          await viewTransition.finished;
-          document.elementFromPoint(event.clientX, event.clientY)?.closest("a, button")?.click();
-        });
+      addEventListener("dragstart", (event) => {
+        if (event.target.closest?.('a[href^="/"]')) event.preventDefault();
+      });
+
+      let transicion;
+      addEventListener("pagereveal", (event) => (transicion = event.viewTransition));
+      addEventListener("click", async (event) => {
+        if (!transicion || event.target !== document.documentElement) return;
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        transicion.skipTransition();
+        await transicion.finished.catch(() => {});
+        document.elementFromPoint(event.clientX, event.clientY)?.closest("a, button")?.click();
       });
     </script>
 
