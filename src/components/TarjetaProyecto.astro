@@ -18,6 +18,7 @@ const enFila = columnas === 12;
 ---
 
 <article
+  id={`proyecto-${id}`}
   class:list={[
     "tarjeta relative flex flex-col",
     ANCHOS[columnas],
@@ -25,7 +26,7 @@ const enFila = columnas === 12;
     enFila ? "gap-8 rounded-panel p-6 sm:p-10 md:grid md:grid-cols-2 md:items-center md:gap-12" : "hoja p-5 sm:p-7",
     enFila && (orden === 4 ? "oscura" : "bg-suave"),
   ]}
-  style={`view-transition-name: proyecto-${id}; view-transition-class: tarjeta`}
+  style={`view-transition-name: proyecto-${id}; view-transition-class: tarjeta ${enFila ? "" : "marco"}`}
 >
   <DibujoProyecto proyecto={proyecto} class={enFila ? "md:order-2" : "mb-7 min-h-44 flex-1 items-center"} />
 
@@ -36,7 +37,7 @@ const enFila = columnas === 12;
       >
         {/* El enlace cubre toda la tarjeta; los de repo y demo quedan encima. */}
         <a
-          class="outline-none after:absolute after:inset-0 after:rounded-panel focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-cable"
+          class="outline-none after:absolute after:inset-0 after:z-1 after:rounded-panel focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-cable"
           href={`/proyectos/${id}/`}
         >
           <span class="inline-block" style={`view-transition-name: titulo-${id}; view-transition-class: titulo`}

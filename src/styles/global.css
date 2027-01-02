@@ -60,6 +60,9 @@
   section {
     scroll-margin-top: 64px;
   }
+  article[id] {
+    scroll-margin-top: 7rem;
+  }
   /* Recibe el foco solo como punto de partida del teclado (sitio.ts). */
   section:focus-visible {
     outline: none;
@@ -297,9 +300,9 @@
   }
 }
 
-/* Transiciones entre páginas, nativas del navegador. Cada tarjeta comparte
-   view-transition-name con la cabecera de su página, y por eso se transforma
-   en ella. Sin soporte, la navegación es la normal. */
+/* Transiciones entre páginas, nativas del navegador. Cada tarjeta, su dibujo y su
+   título comparten view-transition-name con la cabecera de su página, y por eso
+   se transforman en ella. Sin soporte, la navegación es la normal. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -314,22 +317,70 @@
 }
 
 ::view-transition-group(*) {
-  animation-duration: 0.35s;
-  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
 }
 ::view-transition-group(navbar) {
   z-index: 10;
 }
-/* Tarjeta y cabecera tienen proporciones distintas: se recortan, no se estiran. */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(navbar),
+::view-transition-new(navbar) {
+  animation-duration: 0.25s;
+}
+/* Tarjeta y cabecera tienen proporciones distintas: se recortan, no se estiran. Por
+   arriba se deja sitio a la cinta, que sobresale. */
 ::view-transition-old(.tarjeta),
 ::view-transition-new(.tarjeta) {
   height: 100%;
   object-fit: cover;
   object-position: top left;
+  clip-path: inset(-1.5rem 0 0 round var(--radius-panel));
+}
+/* El recorte se lleva el borde derecho o el de abajo: este ocupa su lugar. */
+::view-transition-old(.marco),
+::view-transition-new(.marco) {
+  border-radius: var(--radius-panel);
+  outline: 2px solid var(--color-tinta);
+  outline-offset: -2px;
+}
+::view-transition-old(.dibujo),
+::view-transition-new(.dibujo) {
+  height: 100%;
+  object-fit: contain;
 }
 ::view-transition-old(.titulo),
 ::view-transition-new(.titulo) {
   height: 100%;
   object-fit: contain;
   object-position: left;
+}
+/* La nueva cubre pronto a la anterior, que sigue opaca debajo: así los textos de
+   las dos no se ven mezclados ni se transparenta la página. */
+::view-transition-old(.tarjeta) {
+  animation: salir 0.1s 0.3s linear both;
+  mix-blend-mode: normal;
+}
+::view-transition-new(.tarjeta) {
+  animation: entrar 0.2s 0.1s linear both;
+  mix-blend-mode: normal;
+}
+/* Lo que solo está en una de las páginas, como las demás tarjetas, se aparta antes
+   y vuelve después: no tapa a la que se mueve. */
+::view-transition-old(*):only-child {
+  animation: salir 0.12s linear both;
+}
+::view-transition-new(*):only-child {
+  animation: entrar 0.2s 0.3s linear both;
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes salir {
+  to {
+    opacity: 0;
+  }
 }

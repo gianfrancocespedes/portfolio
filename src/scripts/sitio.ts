@@ -150,7 +150,7 @@ document.addEventListener("click", (event) => {
 
 const destino = location.hash ? document.getElementById(location.hash.slice(1)) : null;
 if (destino && window.scrollY === 0) destino.scrollIntoView();
-if (destino?.matches("main section")) {
+if (destino?.matches("main section, .tarjeta")) {
   window.addEventListener("load", () => {
     history.replaceState(history.state, "", location.pathname + location.search);
   });

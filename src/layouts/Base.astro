@@ -85,7 +85,20 @@ const url = new URL(Astro.url.pathname, Astro.site);
       )
     }
 
-    {esperarA && <link rel="expect" href={`#${esperarA}`} blocking="render" />}
+    {
+      esperarA && (
+        <>
+          <link rel="expect" href={`#${esperarA}`} blocking="render" />
+          {/* Safari puede bajar hasta el ancla con la transición ya empezada, y la
+              tarjeta volaría fuera de la pantalla. Aquí aún no ha empezado. */}
+          <script is:inline>
+            addEventListener("pagereveal", () => {
+              if (location.hash && !scrollY) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+            });
+          </script>
+        </>
+      )
+    }
 
     <Font cssVariable="--fuente-antonio" preload />
     <Font cssVariable="--fuente-figtree" preload />

@@ -50,9 +50,10 @@ const titulo = tituloLargo.length <= 70 ? tituloLargo : `${data.titulo} | ${NOMB
   datos={datosProyecto({ id, ...data })}
 >
   <div class="contenedor pt-24 pb-24 lg:pt-28">
+    {/* Vuelve a su tarjeta: si quedara fuera de la pantalla, la transición no se vería. */}
     <a
       class="inline-flex items-center gap-2 enlace py-1"
-      href="/#proyectos"
+      href={`/#proyecto-${id}`}
     >
       <Icono nombre="volver" />
       Todos los proyectos
@@ -60,7 +61,7 @@ const titulo = tituloLargo.length <= 70 ? tituloLargo : `${data.titulo} | ${NOMB
 
     <header
       class="dibujo-completo hoja cinta mt-8 grid items-center gap-x-14 gap-y-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:p-14"
-      style={`view-transition-name: proyecto-${id}; view-transition-class: tarjeta`}
+      style={`view-transition-name: proyecto-${id}; view-transition-class: tarjeta marco`}
     >
       <div>
         <h1 class="font-titular text-5xl leading-tight font-bold sm:text-6xl lg:text-7xl lg:leading-tight">

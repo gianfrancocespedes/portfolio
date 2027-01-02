@@ -11,16 +11,17 @@ interface Props {
 const { proyecto, class: clase } = Astro.props;
 const Dibujo = dibujos[proyecto.id];
 const captura = proyecto.data.capturas[0];
+const transicion = `view-transition-name: dibujo-${proyecto.id}; view-transition-class: dibujo`;
 ---
 
 {
   Dibujo ? (
-    <div class:list={["dibujo", clase]} aria-hidden="true">
+    <div class:list={["dibujo", clase]} style={transicion} aria-hidden="true">
       <Dibujo />
     </div>
   ) : (
     captura && (
-      <div class:list={["min-w-0", clase]}>
+      <div class:list={["min-w-0", clase]} style={transicion}>
         <Image
           class="captura"
           src={captura.imagen}
