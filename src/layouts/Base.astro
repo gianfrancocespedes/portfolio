@@ -33,6 +33,10 @@ const {
 } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site);
+
+// En la portada, sus propios enlaces a secciones no deben volver a descargarla.
+const destinos = Astro.url.pathname === "/" ? ["/proyectos/*"] : ["/proyectos/*", "/"];
+const precarga = { prefetch: [{ where: { href_matches: destinos }, eagerness: "moderate" }] };
 ---
 
 <!doctype html>
@@ -103,6 +107,10 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <Font cssVariable="--fuente-antonio" preload />
     <Font cssVariable="--fuente-figtree" preload />
     <Font cssVariable="--fuente-shantell" />
+
+    <!-- Descarga la página cuando el cursor se detiene en su enlace o al empezar
+         a pulsarlo. Los navegadores que no lo admiten lo ignoran. -->
+    <script is:inline type="speculationrules" set:html={JSON.stringify(precarga)} />
   </head>
 
   <body class="font-sans text-tinta antialiased">

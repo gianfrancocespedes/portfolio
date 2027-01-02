@@ -8,6 +8,9 @@ export default defineConfig({
   // El valor por defecto ("jsx") elimina los saltos de línea entre etiquetas
   // en línea y pegaría palabras en los textos con <span>.
   compressHTML: true,
+  // El CSS va dentro de cada página: en la primera visita, el navegador empieza
+  // a pintar sin esperar a otro archivo.
+  build: { inlineStylesheets: "always" },
   fonts: [
     {
       provider: fontProviders.fontsource(),
