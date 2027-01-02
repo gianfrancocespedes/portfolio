@@ -104,6 +104,21 @@ const precarga = { prefetch: [{ where: { href_matches: destinos }, eagerness: "m
       )
     }
 
+    <!-- Durante la transición, Chrome no deja pulsar la página: el clic llega a
+         <html> y se perdería. Se corta la animación y se pasa a lo que hay debajo. -->
+    <script is:inline>
+      addEventListener("pagereveal", ({ viewTransition }) => {
+        if (!viewTransition) return;
+        addEventListener("click", async (event) => {
+          if (event.target !== document.documentElement) return;
+          if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          viewTransition.skipTransition();
+          await viewTransition.finished;
+          document.elementFromPoint(event.clientX, event.clientY)?.closest("a, button")?.click();
+        });
+      });
+    </script>
+
     <Font cssVariable="--fuente-antonio" preload />
     <Font cssVariable="--fuente-figtree" preload />
     <Font cssVariable="--fuente-shantell" />
